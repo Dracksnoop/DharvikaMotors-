@@ -1,0 +1,855 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dharvika Motors — Certified Pre-owned Cars</title>
+  <meta name="description" content="Dharvika Motors buys and sells certified pre-owned cars. 212-point inspection, fixed prices, easy finance, 7-day money-back promise and same-day payment when you sell." />
+  <meta name="theme-color" content="#0A2A20" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%230F3A2C'/%3E%3Cpath d='M13 10h7a10 10 0 0 1 0 20h-7z' fill='none' stroke='%23F3F1EA' stroke-width='3.2'/%3E%3Cpath d='M17 20h9' stroke='%23CFF26B' stroke-width='2.4' stroke-dasharray='2.5 2'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://images.unsplash.com" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+  <!-- ============ LOADER ============ -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__inner">
+      <svg class="loader__mark" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#0F3A2C"/><path d="M13 10h7a10 10 0 0 1 0 20h-7z" fill="none" stroke="#F3F1EA" stroke-width="3.2"/><path d="M17 20h9" stroke="#CFF26B" stroke-width="2.4" stroke-dasharray="2.5 2"/></svg>
+      <div class="loader__readout mono"><span id="loaderNum">0</span><small>km/h</small></div>
+      <div class="loader__bar"><span id="loaderBar"></span></div>
+      <p class="loader__caption mono">Warming up the engine</p>
+    </div>
+  </div>
+
+  <div class="progress" id="progress"></div>
+  <div class="cursor" id="cursor" aria-hidden="true"><span>Test drive</span></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a class="brand" href="#top" aria-label="Dharvika Motors home">
+        <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10"/><path d="M13 10h7a10 10 0 0 1 0 20h-7z" fill="none" stroke="#F3F1EA" stroke-width="3.2"/><path d="M17 20h9" stroke="#CFF26B" stroke-width="2.4" stroke-dasharray="2.5 2"/></svg>
+        <span class="brand__name">Dharvika</span>
+        <span class="brand__sub mono">Motors</span>
+      </a>
+      <nav class="nav__links" aria-label="Primary">
+        <a href="#inventory">Buy a car</a>
+        <a href="#sell">Sell your car</a>
+        <a href="#finance">Finance</a>
+        <a href="#inspection">Inspection</a>
+        <a href="#faq">FAQ</a>
+        <a href="#visit">Contact</a>
+      </nav>
+      <div class="nav__cta">
+        <a class="nav__phone mono" href="tel:+919800012345">+91 98000 12345</a>
+        <a class="btn btn--dark btn--sm magnetic" href="#sell"><span>Sell your car</span></a>
+      </div>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <div class="menu" id="menu">
+    <nav class="menu__links">
+      <a href="#inventory"><span class="mono">01</span>Buy a car</a>
+      <a href="#sell"><span class="mono">02</span>Sell your car</a>
+      <a href="#finance"><span class="mono">03</span>Finance</a>
+      <a href="#inspection"><span class="mono">04</span>Inspection</a>
+      <a href="#faq"><span class="mono">05</span>FAQ</a>
+      <a href="#visit"><span class="mono">06</span>Contact</a>
+    </nav>
+    <a class="menu__phone mono" href="tel:+919800012345">+91 98000 12345</a>
+  </div>
+
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero">
+      <div class="hero__slides" id="slides">
+        <figure class="slide is-active"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2400&q=80" alt="Black Porsche Panamera on an open road" style="object-position:50% 72%" fetchpriority="high" /></figure>
+        <figure class="slide"><img src="https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=2400&q=80" alt="Black Range Rover Sport in a garage" style="object-position:50% 60%" decoding="async" /></figure>
+        <figure class="slide"><img src="https://images.unsplash.com/photo-1546614042-7df3c24c9e5d?auto=format&fit=crop&w=2400&q=80" alt="Dark blue BMW 5 Series parked on a rooftop" style="object-position:60% 62%" decoding="async" /></figure>
+        <figure class="slide"><img src="https://images.unsplash.com/photo-1520031441872-265e4ff70366?auto=format&fit=crop&w=2400&q=80" alt="Silver Mercedes-AMG G 63 on a cobbled street" style="object-position:50% 55%" decoding="async" /></figure>
+        <figure class="slide"><img src="https://images.unsplash.com/photo-1606152421802-db97b9c7a11b?auto=format&fit=crop&w=2400&q=80" alt="Grey Audi RS 7 Sportback by the waterfront" style="object-position:50% 62%" decoding="async" /></figure>
+      </div>
+      <div class="hero__veil" aria-hidden="true"></div>
+
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <div class="hero__copy">
+            <p class="hero__eyebrow mono" data-reveal><i class="live"></i>342 cars in stock &nbsp;·&nbsp; Est. 2009</p>
+            <h1 class="hero__title" data-split>A collection built on <em>trust.</em></h1>
+            <p class="hero__lede" data-reveal style="--d:.35s">Hand-picked pre-owned cars — each one passed 212 checks, sold at a fixed price, with seven days to change your mind.</p>
+            <div class="hero__ctas" data-reveal style="--d:.45s">
+              <a class="btn btn--lime magnetic" href="#inventory"><span>View all cars</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a>
+              <a class="btn btn--line magnetic" href="#sell"><span>Sell your car</span></a>
+            </div>
+          </div>
+          <div class="hero__now hide-sm" id="heroNow" data-reveal style="--d:.6s">
+            <span class="mono hero__now-k">Now showing &nbsp;<b id="nowIdx">01</b> / 05</span>
+            <strong id="nowName">Porsche Panamera 4</strong>
+            <span class="mono hero__now-spec" id="nowSpec">2019 · 31,400 km · Petrol · ₹1.12 Cr</span>
+            <a href="#visit" class="hero__now-link js-testdrive" id="nowLink" data-car="2019 Porsche Panamera 4">Book a test drive <span>→</span></a>
+          </div>
+        </div>
+
+        <div class="hero__thumbs" id="thumbs" data-reveal style="--d:.7s">
+          <button type="button" class="thumb is-active" data-i="0"><span class="thumb__bar"></span><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=240&q=70" alt="" /><span class="thumb__t"><b>Porsche Panamera 4</b><span class="mono">₹1.12 Cr</span></span></button>
+          <button type="button" class="thumb" data-i="1"><span class="thumb__bar"></span><img src="https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=240&q=70" alt="" /><span class="thumb__t"><b>Range Rover Sport</b><span class="mono">₹89.5 L</span></span></button>
+          <button type="button" class="thumb" data-i="2"><span class="thumb__bar"></span><img src="https://images.unsplash.com/photo-1546614042-7df3c24c9e5d?auto=format&fit=crop&w=240&q=70" alt="" /><span class="thumb__t"><b>BMW 520d M Sport</b><span class="mono">₹44.75 L</span></span></button>
+          <button type="button" class="thumb" data-i="3"><span class="thumb__bar"></span><img src="https://images.unsplash.com/photo-1520031441872-265e4ff70366?auto=format&fit=crop&w=240&q=70" alt="" /><span class="thumb__t"><b>Mercedes-AMG G 63</b><span class="mono">₹1.85 Cr</span></span></button>
+          <button type="button" class="thumb" data-i="4"><span class="thumb__bar"></span><img src="https://images.unsplash.com/photo-1606152421802-db97b9c7a11b?auto=format&fit=crop&w=240&q=70" alt="" /><span class="thumb__t"><b>Audi RS 7 Sportback</b><span class="mono">₹1.24 Cr</span></span></button>
+        </div>
+      </div>
+    </section>
+
+<!-- ============ MARQUEE ============ -->
+    <section class="marquee" aria-label="Our promises">
+      <div class="marquee__track" id="marquee">
+        <div class="marquee__group">
+          <span>212-point inspection</span><i>✦</i>
+          <span>7-day money-back</span><i>✦</i>
+          <span>Fixed prices, zero haggling</span><i>✦</i>
+          <span>Free RC transfer</span><i>✦</i>
+          <span>Loan approval in 30 minutes</span><i>✦</i>
+          <span>1-year engine warranty</span><i>✦</i>
+        </div>
+        <div class="marquee__group" aria-hidden="true">
+          <span>212-point inspection</span><i>✦</i>
+          <span>7-day money-back</span><i>✦</i>
+          <span>Fixed prices, zero haggling</span><i>✦</i>
+          <span>Free RC transfer</span><i>✦</i>
+          <span>Loan approval in 30 minutes</span><i>✦</i>
+          <span>1-year engine warranty</span><i>✦</i>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BRANDS ============ -->
+    <section class="brands" aria-label="Shop by brand">
+      <div class="container brands__inner">
+        <p class="eyebrow mono" data-reveal>Shop by brand</p>
+        <div class="brands__list" id="brands" data-reveal style="--d:.1s"></div>
+      </div>
+    </section>
+
+    <!-- ============ INVENTORY ============ -->
+    <section class="section inventory" id="inventory">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow mono" data-reveal>(01) &nbsp;Fresh on the floor</p>
+            <h2 class="h2" data-split>Hand-picked. Already <em>checked.</em></h2>
+          </div>
+          <div class="sec-head__side" data-reveal style="--d:.2s">
+            <p>Fewer than one in four cars we look at make it to our floor. Tap any car to book a test drive — at the showroom or at your door.</p>
+            <a class="link-arrow" href="#inventory">View all 342 cars <span>→</span></a>
+          </div>
+        </div>
+
+        <div class="filterbar" data-reveal>
+          <div class="filters" id="filters" role="tablist">
+            <button class="is-active" data-filter="all">All</button>
+            <button data-filter="suv">SUV</button>
+            <button data-filter="sedan">Sedan</button>
+            <button data-filter="hatch">Hatchback</button>
+            <button data-filter="luxury">Luxury</button>
+            <span class="filters__ind"></span>
+          </div>
+          <div class="budget" id="budget">
+            <span class="mono">Budget</span>
+            <button class="is-active" data-budget="all">Any</button>
+            <button data-budget="u10">Under 10 L</button>
+            <button data-budget="10-25">10–25 L</button>
+            <button data-budget="25-50">25–50 L</button>
+            <button data-budget="50+">50 L +</button>
+          </div>
+        </div>
+        <div class="active-filter mono" id="activeFilter" hidden>
+          <span id="activeFilterText"></span>
+          <button type="button" id="clearFilter">Clear ✕</button>
+        </div>
+
+        <div class="cars" id="cars"></div>
+        <div class="cars__empty" id="carsEmpty" hidden>
+          <p>Nothing on this page matches — but we have <b>342 cars</b> in stock and new arrivals every week.</p>
+          <a class="link-arrow" href="#visit">Tell us what you're looking for <span>→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section class="section how" id="how">
+      <div class="container how__grid">
+        <div class="how__left">
+          <p class="eyebrow mono" data-reveal>(02) &nbsp;How it works</p>
+          <h2 class="h2" data-split>Two ways in. One <em>standard.</em></h2>
+          <div class="toggle" id="howToggle" data-reveal style="--d:.2s">
+            <button class="is-active" data-mode="buy">I'm buying</button>
+            <button data-mode="sell">I'm selling</button>
+            <span class="toggle__ind"></span>
+          </div>
+          <p class="how__note" id="howNote" data-reveal style="--d:.3s">Average time from first visit to driving home: <b>2 days</b>.</p>
+        </div>
+        <ol class="steps" id="steps"></ol>
+      </div>
+    </section>
+
+    <!-- ============ INSPECTION ============ -->
+    <section class="inspect" id="inspection">
+      <div class="inspect__grid-bg" aria-hidden="true"></div>
+      <div class="container">
+        <div class="inspect__head">
+          <div>
+            <p class="eyebrow mono eyebrow--light" data-reveal>(03) &nbsp;The Dharvika Check</p>
+            <h2 class="h2 h2--light" data-split>212 points. No <em>surprises.</em></h2>
+          </div>
+          <p class="inspect__lede" data-reveal style="--d:.2s">Two certified technicians, three hours, one written report — with ownership, accident and service history — that you can read before you pay a rupee. If a car fails a single safety point, it doesn't go on sale.</p>
+        </div>
+
+        <div class="inspect__stage" id="stage">
+          <svg class="blueprint" id="blueprint" viewBox="0 0 800 310" fill="none" aria-hidden="true">
+            <path class="bp bp--dim" pathLength="1" d="M20 274 H780" stroke-dasharray="4 6"/>
+            <path class="bp bp--main" pathLength="1" d="M60 226 C52 210 56 190 78 182 L150 170 C210 150 260 96 330 84 C400 72 480 74 530 86 C575 100 610 128 640 146 C690 152 735 158 752 168 C770 178 772 200 766 214 L760 226 L668 226 A58 58 0 0 0 552 226 L248 226 A58 58 0 0 0 132 226 Z"/>
+            <path class="bp" pathLength="1" d="M262 148 C300 110 330 98 380 93 L520 95 C552 105 578 126 598 146 Z"/>
+            <path class="bp" pathLength="1" d="M430 94 L426 148"/>
+            <path class="bp bp--thin" pathLength="1" d="M426 148 L428 222"/>
+            <path class="bp bp--thin" pathLength="1" d="M300 150 C296 176 290 198 284 218"/>
+            <path class="bp bp--thin" pathLength="1" d="M556 150 C560 168 562 182 560 196"/>
+            <path class="bp bp--thin" pathLength="1" d="M362 172 h22 M486 172 h22"/>
+            <path class="bp bp--thin" pathLength="1" d="M96 186 C300 176 520 174 748 178"/>
+            <path class="bp" pathLength="1" d="M584 148 L598 136 L612 142 L604 152 Z"/>
+            <path class="bp bp--accent" pathLength="1" d="M728 168 C748 170 760 176 765 186 L744 186 C738 180 732 174 728 168 Z"/>
+            <path class="bp bp--accent" pathLength="1" d="M70 188 L102 179 L108 187 L76 196 Z"/>
+            <circle class="bp bp--main" pathLength="1" cx="190" cy="226" r="46"/>
+            <circle class="bp" pathLength="1" cx="190" cy="226" r="31"/>
+            <circle class="bp bp--dim" pathLength="1" cx="190" cy="226" r="22" stroke-dasharray=".02 .02"/>
+            <circle class="bp" pathLength="1" cx="190" cy="226" r="7"/>
+            <circle class="bp bp--main" pathLength="1" cx="610" cy="226" r="46"/>
+            <circle class="bp" pathLength="1" cx="610" cy="226" r="31"/>
+            <circle class="bp bp--dim" pathLength="1" cx="610" cy="226" r="22" stroke-dasharray=".02 .02"/>
+            <circle class="bp" pathLength="1" cx="610" cy="226" r="7"/>
+            <path class="bp bp--dim" pathLength="1" d="M60 296 H766 M60 290 V302 M766 290 V302"/>
+            <path class="bp bp--dim" pathLength="1" d="M190 40 H610 M190 34 V46 M610 34 V46"/>
+            <text class="bp-text" x="413" y="292" text-anchor="middle">LENGTH 4,936 MM</text>
+            <text class="bp-text" x="400" y="34" text-anchor="middle">WHEELBASE 2,950 MM</text>
+          </svg>
+
+          <button class="hot" data-k="engine" style="--x:86.5%;--y:51%" aria-label="Engine and transmission"><span></span></button>
+          <button class="hot" data-k="elec" style="--x:94.5%;--y:57%" aria-label="Electricals"><span></span></button>
+          <button class="hot" data-k="susp" style="--x:76.25%;--y:72.9%" aria-label="Suspension and steering"><span></span></button>
+          <button class="hot" data-k="tyres" style="--x:23.75%;--y:72.9%" aria-label="Tyres and brakes"><span></span></button>
+          <button class="hot" data-k="body" style="--x:43%;--y:62%" aria-label="Body and paint"><span></span></button>
+          <button class="hot" data-k="interior" style="--x:56%;--y:39%" aria-label="Interior and comfort"><span></span></button>
+
+          <div class="tip" id="tip" role="status">
+            <span class="tip__n mono" id="tipN">48</span>
+            <div>
+              <strong id="tipT">Engine &amp; transmission</strong>
+              <p id="tipD">Cold start, compression, leaks, gearbox shift quality and an OBD scan for stored faults.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="cats" id="cats"></div>
+      </div>
+    </section>
+
+    <!-- ============ VALUATION ============ -->
+    <section class="section value" id="value">
+      <div class="container value__grid">
+        <div class="value__form">
+          <p class="eyebrow mono" data-reveal>(04) &nbsp;Sell to Dharvika</p>
+          <h2 class="h2" data-split>What's your car <em>worth</em> today?</h2>
+          <p class="value__lede" data-reveal style="--d:.2s">Move the sliders for an honest estimate. No phone number needed — then send us the details below for a firm offer.</p>
+
+          <div class="vf" data-reveal style="--d:.3s">
+            <div class="vf__row">
+              <label class="vf__k mono" for="vBrand">Make</label>
+              <div class="select">
+                <select id="vBrand">
+                  <option value="800000">Maruti Suzuki</option>
+                  <option value="1150000" selected>Hyundai</option>
+                  <option value="1050000">Tata</option>
+                  <option value="1650000">Mahindra</option>
+                  <option value="1350000">Kia</option>
+                  <option value="1250000">Honda</option>
+                  <option value="2100000">Toyota</option>
+                  <option value="1350000">Volkswagen</option>
+                  <option value="1550000">Skoda</option>
+                  <option value="1500000">MG</option>
+                  <option value="2600000">Jeep</option>
+                  <option value="6200000">Audi</option>
+                  <option value="6800000">BMW</option>
+                  <option value="7200000">Mercedes-Benz</option>
+                  <option value="9000000">Land Rover</option>
+                </select>
+              </div>
+            </div>
+            <div class="vf__row">
+              <div class="vf__k mono"><label for="vYear">Year of purchase</label><output id="vYearOut">2020</output></div>
+              <input class="range" type="range" id="vYear" min="2010" max="2025" step="1" value="2020" />
+              <div class="range__scale mono"><span>2010</span><span>2025</span></div>
+            </div>
+            <div class="vf__row">
+              <div class="vf__k mono"><label for="vKm">Kilometres driven</label><output id="vKmOut">45,000 km</output></div>
+              <input class="range" type="range" id="vKm" min="5000" max="200000" step="5000" value="45000" />
+              <div class="range__scale mono"><span>5k</span><span>2 lakh</span></div>
+            </div>
+            <div class="vf__row">
+              <span class="vf__k mono">Condition</span>
+              <div class="seg" id="vCond">
+                <button type="button" data-v="0.87">Fair</button>
+                <button type="button" class="is-active" data-v="0.95">Good</button>
+                <button type="button" data-v="1">Excellent</button>
+                <span class="seg__ind"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="value__card" data-reveal style="--d:.15s">
+          <div class="gauge">
+            <svg viewBox="0 0 300 175" aria-hidden="true">
+              <g id="ticks"></g>
+              <path class="gauge__track" d="M30 155 A120 120 0 0 1 270 155" pathLength="100"/>
+              <path class="gauge__fill" id="gaugeFill" d="M30 155 A120 120 0 0 1 270 155" pathLength="100"/>
+              <g class="gauge__needle" id="needle">
+                <path d="M150 155 L147 152 L150 58 L153 152 Z"/>
+              </g>
+              <circle cx="150" cy="155" r="9" class="gauge__hub"/>
+            </svg>
+            <div class="gauge__read">
+              <span class="mono">Value retained</span>
+              <b id="vPct">62%</b>
+            </div>
+          </div>
+
+          <p class="value__k mono">Estimated offer</p>
+          <div class="value__amt"><span id="vLow">₹0</span><i>–</i><span id="vHigh">₹0</span></div>
+          <p class="value__note">Final offer after a free 45-minute inspection at your home or office. Valid for 7 days.</p>
+          <a class="btn btn--lime magnetic" href="#sell" id="toSellForm"><span>Get a firm offer</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a>
+          <ul class="value__perks mono">
+            <li>Paid within 1 hour</li>
+            <li>Loan closure handled</li>
+            <li>RC transfer on us</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SELL FORM ============ -->
+    <section class="section sell" id="sell">
+      <div class="container sell__grid">
+        <div class="sell__intro">
+          <p class="eyebrow mono" data-reveal>(05) &nbsp;Sell your car</p>
+          <h2 class="h2" data-split>Three short steps to a <em>firm offer.</em></h2>
+          <p class="sell__lede" data-reveal style="--d:.2s">Tell us about your car and we'll call back within 30 minutes with an offer and a slot for a free doorstep inspection.</p>
+          <ul class="sell__perks" data-reveal style="--d:.3s">
+            <li><b>Fast review</b><span>A real evaluator, not a bot, reads every request.</span></li>
+            <li><b>Verified buying</b><span>Written offer, valid 7 days. No last-minute deductions.</span></li>
+            <li><b>Same-day payment</b><span>Instant bank transfer. Loan closure and RC transfer handled.</span></li>
+          </ul>
+          <p class="sell__talk mono" data-reveal style="--d:.35s">Prefer to talk? <a href="tel:+919800012345">Call</a> or <a href="https://wa.me/919800012345" target="_blank" rel="noopener">WhatsApp us</a></p>
+        </div>
+
+        <div class="sell__card" data-reveal style="--d:.1s">
+          <form class="sf" id="sellForm" novalidate>
+            <div class="sf__steps mono" aria-hidden="true">
+              <span class="is-active" data-s="0"><i>1</i>Your car</span>
+              <span data-s="1"><i>2</i>Condition</span>
+              <span data-s="2"><i>3</i>Contact</span>
+              <span class="sf__bar"><b id="sfBar"></b></span>
+            </div>
+
+            <div class="sf__viewport">
+              <!-- Step 1 -->
+              <fieldset class="sf__panel is-active" data-step="0">
+                <legend class="sr-only">Your car</legend>
+                <label class="in in--full">
+                  <span class="in__k">Registration number *</span>
+                  <span class="plate plate--lg"><span class="plate__ind">IND</span><input name="reg" id="fReg" required placeholder="RJ 14 AB 1234" maxlength="13" /></span>
+                </label>
+                <label class="in">
+                  <span class="in__k">Brand *</span>
+                  <select name="brand" id="fBrand" required>
+                    <option value="">Choose brand</option>
+                  </select>
+                </label>
+                <label class="in">
+                  <span class="in__k">Model *</span>
+                  <input name="model" required placeholder="e.g. Creta" />
+                </label>
+                <label class="in">
+                  <span class="in__k">Variant *</span>
+                  <input name="variant" required placeholder="e.g. SX (O) 1.5" />
+                </label>
+                <label class="in">
+                  <span class="in__k">Manufacturing year *</span>
+                  <select name="mfg" id="fMfg" required><option value="">Choose year</option></select>
+                </label>
+                <div class="in in--full">
+                  <span class="in__k">Fuel type *</span>
+                  <div class="chips" data-name="fuel">
+                    <label><input type="radio" name="fuel" value="Petrol" required /><span>Petrol</span></label>
+                    <label><input type="radio" name="fuel" value="Diesel" /><span>Diesel</span></label>
+                    <label><input type="radio" name="fuel" value="CNG" /><span>CNG</span></label>
+                    <label><input type="radio" name="fuel" value="EV" /><span>Electric</span></label>
+                  </div>
+                </div>
+                <div class="in in--full">
+                  <span class="in__k">Transmission *</span>
+                  <div class="chips">
+                    <label><input type="radio" name="gear" value="Manual" required /><span>Manual</span></label>
+                    <label><input type="radio" name="gear" value="Automatic" /><span>Automatic</span></label>
+                    <label><input type="radio" name="gear" value="iMT" /><span>iMT</span></label>
+                  </div>
+                </div>
+              </fieldset>
+
+              <!-- Step 2 -->
+              <fieldset class="sf__panel" data-step="1">
+                <legend class="sr-only">Condition</legend>
+                <label class="in">
+                  <span class="in__k">Registration year *</span>
+                  <select name="regYear" id="fRegYear" required><option value="">Choose year</option></select>
+                </label>
+                <label class="in">
+                  <span class="in__k">Registration state *</span>
+                  <select name="state" required>
+                    <option value="">Choose state</option>
+                    <option>Rajasthan (RJ)</option>
+                    <option>Gujarat (GJ)</option>
+                    <option>Maharashtra (MH)</option>
+                    <option>Delhi (DL)</option>
+                    <option>Haryana (HR)</option>
+                    <option>Uttar Pradesh (UP)</option>
+                    <option>Madhya Pradesh (MP)</option>
+                    <option>Other state</option>
+                  </select>
+                </label>
+                <label class="in">
+                  <span class="in__k">Kilometres driven *</span>
+                  <select name="km" id="fKm" required>
+                    <option value="">Choose range</option>
+                    <option>Below 10,000</option>
+                    <option>10,000 – 30,000</option>
+                    <option>30,000 – 50,000</option>
+                    <option>50,000 – 75,000</option>
+                    <option>75,000 – 1,00,000</option>
+                    <option>Above 1,00,000</option>
+                  </select>
+                </label>
+                <label class="in">
+                  <span class="in__k">Expected price *</span>
+                  <span class="money"><i>₹</i><input name="price" id="fPrice" required inputmode="numeric" placeholder="6,50,000" /></span>
+                </label>
+                <div class="in in--full">
+                  <span class="in__k">Owner *</span>
+                  <div class="chips">
+                    <label><input type="radio" name="owner" value="1st" required /><span>1st owner</span></label>
+                    <label><input type="radio" name="owner" value="2nd" /><span>2nd owner</span></label>
+                    <label><input type="radio" name="owner" value="3rd+" /><span>3rd or above</span></label>
+                  </div>
+                </div>
+                <div class="in in--full">
+                  <span class="in__k">Any of these? <em class="opt">optional</em></span>
+                  <div class="chips chips--multi">
+                    <label><input type="checkbox" name="extra" value="Active loan" /><span>Active car loan</span></label>
+                    <label><input type="checkbox" name="extra" value="Accident history" /><span>Accident history</span></label>
+                    <label><input type="checkbox" name="extra" value="Insurance expired" /><span>Insurance expired</span></label>
+                    <label><input type="checkbox" name="extra" value="Want exchange" /><span>Want to exchange</span></label>
+                  </div>
+                </div>
+              </fieldset>
+
+              <!-- Step 3 -->
+              <fieldset class="sf__panel" data-step="2">
+                <legend class="sr-only">Contact</legend>
+                <label class="in in--full">
+                  <span class="in__k">Your name *</span>
+                  <input name="name" required autocomplete="name" placeholder="Full name" />
+                </label>
+                <label class="in">
+                  <span class="in__k">Mobile number *</span>
+                  <span class="tel"><i>+91</i><input name="mobile" id="fMobile" required inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" autocomplete="tel-national" placeholder="98XXXXXXXX" /></span>
+                </label>
+                <label class="in">
+                  <span class="in__k">WhatsApp number *</span>
+                  <span class="tel"><i>+91</i><input name="whatsapp" id="fWa" required inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" placeholder="98XXXXXXXX" /></span>
+                </label>
+                <label class="check in--full">
+                  <input type="checkbox" id="fSame" />
+                  <span>WhatsApp is the same as my mobile number</span>
+                </label>
+                <label class="in">
+                  <span class="in__k">City *</span>
+                  <select name="city" required>
+                    <option value="">Choose city</option>
+                    <option>Jaipur</option>
+                    <option>Ahmedabad</option>
+                    <option>Pune</option>
+                    <option>Other city</option>
+                  </select>
+                </label>
+                <label class="in">
+                  <span class="in__k">Best time to call</span>
+                  <select name="time">
+                    <option>Anytime</option>
+                    <option>Morning (10–1)</option>
+                    <option>Afternoon (1–5)</option>
+                    <option>Evening (5–8)</option>
+                  </select>
+                </label>
+                <p class="sf__legal in--full">By submitting, you agree that the Dharvika team may contact you about this car by call or WhatsApp. We never share your number.</p>
+              </fieldset>
+
+              <!-- Success -->
+              <div class="sf__done" id="sfDone">
+                <div class="sf__tick"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></div>
+                <h3>Thank you, <span id="sfName">there</span>.</h3>
+                <p>Your request <b class="mono" id="sfRef">DV-000000</b> is with our evaluation team. Expect a call within 30 minutes during working hours.</p>
+                <ol class="mono">
+                  <li>Callback & indicative offer</li>
+                  <li>Free doorstep inspection</li>
+                  <li>Firm offer & same-day payment</li>
+                </ol>
+                <button type="button" class="link-arrow" id="sfAgain">Sell another car <span>→</span></button>
+              </div>
+            </div>
+
+            <div class="sf__nav" id="sfNav">
+              <button type="button" class="circle-btn" id="sfBack" aria-label="Previous step" disabled><svg viewBox="0 0 20 20"><path d="M16 10H5M9 5l-5 5 5 5"/></svg></button>
+              <p class="sf__err mono" id="sfErr" role="alert"></p>
+              <button type="button" class="btn btn--dark" id="sfNext"><span>Continue</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FINANCE ============ -->
+    <section class="section finance" id="finance">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow mono" data-reveal>(06) &nbsp;Finance &amp; services</p>
+            <h2 class="h2" data-split>Plan the EMI before the <em>test drive.</em></h2>
+          </div>
+          <div class="sec-head__side" data-reveal style="--d:.2s">
+            <p>We work with 14 banks and NBFCs, so the rate you see is usually the rate you get. Approval in about 30 minutes.</p>
+          </div>
+        </div>
+
+        <div class="emi" data-reveal>
+          <div class="emi__inputs">
+            <div class="vf__row">
+              <div class="vf__k mono"><label for="eP">Car price</label><output id="ePOut">₹10,00,000</output></div>
+              <input class="range" type="range" id="eP" min="200000" max="10000000" step="50000" value="1000000" />
+              <div class="range__scale mono"><span>₹2 L</span><span>₹1 Cr</span></div>
+            </div>
+            <div class="vf__row">
+              <div class="vf__k mono"><label for="eD">Down payment</label><output id="eDOut">20%</output></div>
+              <input class="range" type="range" id="eD" min="0" max="70" step="5" value="20" />
+              <div class="range__scale mono"><span>0%</span><span>70%</span></div>
+            </div>
+            <div class="vf__row">
+              <div class="vf__k mono"><label for="eR">Interest rate</label><output id="eROut">10.5%</output></div>
+              <input class="range" type="range" id="eR" min="8" max="16" step="0.25" value="10.5" />
+              <div class="range__scale mono"><span>8%</span><span>16%</span></div>
+            </div>
+            <div class="vf__row">
+              <span class="vf__k mono">Tenure</span>
+              <div class="seg seg--5" id="eT">
+                <button type="button" data-v="24">2 yr</button>
+                <button type="button" data-v="36">3 yr</button>
+                <button type="button" data-v="48">4 yr</button>
+                <button type="button" class="is-active" data-v="60">5 yr</button>
+                <button type="button" data-v="84">7 yr</button>
+                <span class="seg__ind"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="emi__out">
+            <div class="donut">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle cx="60" cy="60" r="50" class="donut__bg" />
+                <circle cx="60" cy="60" r="50" class="donut__int" id="donutInt" pathLength="100" />
+              </svg>
+              <div class="donut__c">
+                <span class="mono">Monthly EMI</span>
+                <b id="eEmi">₹0</b>
+              </div>
+            </div>
+            <dl class="emi__dl">
+              <div><dt class="mono"><i class="k k--p"></i>Loan amount</dt><dd id="eLoan">₹0</dd></div>
+              <div><dt class="mono"><i class="k k--i"></i>Total interest</dt><dd id="eInt">₹0</dd></div>
+              <div><dt class="mono">Total payable</dt><dd id="eTot">₹0</dd></div>
+            </dl>
+            <a class="btn btn--lime" href="#visit" id="emiCta"><span>Get pre-approved</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a>
+            <p class="emi__fine">Indicative only. Final rate depends on your credit profile and the lender.</p>
+          </div>
+        </div>
+
+        <div class="services">
+          <article class="svc" data-reveal>
+            <svg viewBox="0 0 32 32"><path d="M6 9h20v16H6zM6 14h20M11 20h5"/></svg>
+            <h3>RC transfer</h3><p>Done for you at the RTO, free on every car we sell or buy.</p>
+          </article>
+          <article class="svc" data-reveal style="--d:.06s">
+            <svg viewBox="0 0 32 32"><path d="M16 4l10 4v7c0 7-4.5 11-10 13C10.5 26 6 22 6 15V8z"/><path d="M12 16l3 3 6-6"/></svg>
+            <h3>Insurance</h3><p>Renew or transfer your policy on the spot, with quotes from six insurers.</p>
+          </article>
+          <article class="svc" data-reveal style="--d:.12s">
+            <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/><path d="M16 9v7l5 3"/></svg>
+            <h3>Extended warranty</h3><p>1-year engine &amp; gearbox cover as standard, extendable to 3 years.</p>
+          </article>
+          <article class="svc" data-reveal style="--d:.18s">
+            <svg viewBox="0 0 32 32"><path d="M8 4h12l6 6v18H8z"/><path d="M20 4v6h6M12 16h10M12 21h10"/></svg>
+            <h3>History report</h3><p>Ownership, accident and service records for every car, in writing.</p>
+          </article>
+          <article class="svc" data-reveal style="--d:.24s">
+            <svg viewBox="0 0 32 32"><path d="M5 12h20l-5-5M27 20H7l5 5"/></svg>
+            <h3>Exchange</h3><p>Trade in your old car — its value goes straight off your next one.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ NUMBERS ============ -->
+    <section class="numbers">
+      <div class="container numbers__grid">
+        <div class="num" data-reveal><b class="count" data-to="18400" data-suffix="+">0</b><span>cars sold since 2009</span></div>
+        <div class="num" data-reveal style="--d:.08s"><b class="count" data-to="4.8" data-dec="1" data-suffix="/5">0</b><span>average from 6,200 reviews</span></div>
+        <div class="num" data-reveal style="--d:.16s"><b class="count" data-to="74" data-suffix="%">0</b><span>of cars rejected at inspection</span></div>
+        <div class="num" data-reveal style="--d:.24s"><b class="count" data-to="30" data-suffix=" min">0</b><span>average loan approval</span></div>
+      </div>
+    </section>
+
+    <!-- ============ STORIES ============ -->
+    <section class="section stories">
+      <div class="container stories__grid">
+        <div class="stories__media" data-reveal>
+          <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1200&q=80" alt="Driver's hands on the steering wheel at dusk" loading="lazy" />
+          <div class="stories__chip mono"><b>4.8</b> ★ Google</div>
+        </div>
+        <div class="stories__body">
+          <p class="eyebrow mono" data-reveal>(07) &nbsp;Owners, in their words</p>
+          <div class="quotes" id="quotes">
+            <figure class="quote is-active">
+              <blockquote>“They pointed out a repainted bumper on the car I was about to buy — before I asked. That's when I stopped worrying.”</blockquote>
+              <figcaption><b>Vikram S.</b><span class="mono">Bought a 2020 BMW 520d · Ahmedabad</span></figcaption>
+            </figure>
+            <figure class="quote">
+              <blockquote>“Sold my Creta on a Tuesday and the money was in my account before lunch. No dealers calling me for weeks after.”</blockquote>
+              <figcaption><b>Ananya R.</b><span class="mono">Sold a 2018 Hyundai Creta · Jaipur</span></figcaption>
+            </figure>
+            <figure class="quote">
+              <blockquote>“The price on the website was the price at the desk. No hidden charges, no ‘handling fee’. That alone made it worth it.”</blockquote>
+              <figcaption><b>Rohit M.</b><span class="mono">Bought a 2021 Hyundai Verna · Jaipur</span></figcaption>
+            </figure>
+            <figure class="quote">
+              <blockquote>“Seven days to return it, and we didn't need a single one. It feels newer than our last new car did.”</blockquote>
+              <figcaption><b>Meera &amp; Arjun K.</b><span class="mono">Bought a 2021 Audi Q5 · Pune</span></figcaption>
+            </figure>
+          </div>
+          <div class="quotes__ctrl">
+            <button class="circle-btn" id="qPrev" aria-label="Previous story"><svg viewBox="0 0 20 20"><path d="M16 10H5M9 5l-5 5 5 5"/></svg></button>
+            <button class="circle-btn" id="qNext" aria-label="Next story"><svg viewBox="0 0 20 20"><path d="M4 10h11M11 5l5 5-5 5"/></svg></button>
+            <div class="quotes__bar"><span id="qBar"></span></div>
+            <span class="quotes__count mono"><b id="qIdx">01</b> / 04</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section faq" id="faq">
+      <div class="container faq__grid">
+        <div class="faq__left">
+          <p class="eyebrow mono" data-reveal>(08) &nbsp;Questions</p>
+          <h2 class="h2" data-split>Good to <em>know.</em></h2>
+          <p class="faq__help" data-reveal style="--d:.2s">Can't find your answer? Call <a href="tel:+919800012345">+91 98000 12345</a> or <a href="https://wa.me/919800012345" target="_blank" rel="noopener">message us on WhatsApp</a>.</p>
+        </div>
+        <div class="acc" id="acc">
+          <details class="acc__item" open>
+            <summary>How do I buy a car from Dharvika?<i></i></summary>
+            <div class="acc__body"><p>Pick a car online or at a showroom, book a test drive, and we'll handle finance, insurance and paperwork in one sitting. Most customers drive home within two days.</p></div>
+          </details>
+          <details class="acc__item">
+            <summary>Do you help with RC transfer and documentation?<i></i></summary>
+            <div class="acc__body"><p>Yes — fully. RC transfer, NOC, hypothecation removal and insurance transfer are handled by our team at no extra cost, whether you're buying or selling.</p></div>
+          </details>
+          <details class="acc__item">
+            <summary>Is there a warranty on the cars?<i></i></summary>
+            <div class="acc__body"><p>Every car comes with a 1-year engine and gearbox warranty, extendable up to 3 years. You also get 7 days to return the car for a full refund if it isn't right.</p></div>
+          </details>
+          <details class="acc__item">
+            <summary>Are the cars inspected before listing?<i></i></summary>
+            <div class="acc__body"><p>Each car goes through our 212-point Dharvika Check. Cars that fail a single safety point are never listed — about three in four don't make it.</p></div>
+          </details>
+          <details class="acc__item">
+            <summary>Can I see the vehicle history?<i></i></summary>
+            <div class="acc__body"><p>Yes. Every car has a written report covering ownership, accident records, service history and the full inspection results. Ask for it before you pay anything.</p></div>
+          </details>
+          <details class="acc__item">
+            <summary>Can I take a test drive?<i></i></summary>
+            <div class="acc__body"><p>Of course — at any showroom, or we'll bring the car to your home or office. Book a slot below or call us.</p></div>
+          </details>
+          <details class="acc__item">
+            <summary>Do you offer financing?<i></i></summary>
+            <div class="acc__body"><p>We work with 14 banks and NBFCs for loans up to 90% of the car's value, with tenures up to 7 years. Approval usually takes around 30 minutes.</p></div>
+          </details>
+          <details class="acc__item">
+            <summary>Can I exchange my old car?<i></i></summary>
+            <div class="acc__body"><p>Yes. Our evaluators inspect your car for free and the agreed value is deducted directly from the price of the car you're buying.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ VISIT / CONTACT ============ -->
+    <section class="showrooms" id="visit">
+      <div class="showrooms__bg" id="showBg">
+        <img src="https://images.unsplash.com/photo-1485291571150-772bcfc10da5?auto=format&fit=crop&w=2200&q=80" alt="" loading="lazy" />
+      </div>
+      <div class="container showrooms__inner">
+        <div class="visit__grid">
+          <div>
+            <p class="eyebrow mono eyebrow--light" data-reveal>(09) &nbsp;Visit us</p>
+            <h2 class="display" data-split>Come kick the <em>tyres.</em></h2>
+            <p class="showrooms__lede" data-reveal style="--d:.2s">Coffee's on us. So is the test drive — or we'll bring the car to your door.</p>
+            <ul class="contact-list mono" data-reveal style="--d:.25s">
+              <li><span>Phone</span><a href="tel:+919800012345">+91 98000 12345</a></li>
+              <li><span>Email</span><a href="mailto:hello@dharvikamotors.in">hello@dharvikamotors.in</a></li>
+              <li><span>Hours</span>Mon – Sun, 10:00 – 20:00</li>
+            </ul>
+          </div>
+
+          <form class="td" id="tdForm" data-reveal style="--d:.15s" novalidate>
+            <div class="td__body">
+              <h3>Book a test drive</h3>
+              <p class="td__sub">We'll confirm your slot on WhatsApp within the hour.</p>
+              <label class="in in--dark in--full">
+                <span class="in__k">Car you're interested in</span>
+                <input name="car" id="tdCar" placeholder="Any car — help me choose" />
+              </label>
+              <label class="in in--dark">
+                <span class="in__k">Name *</span>
+                <input name="name" required autocomplete="name" placeholder="Full name" />
+              </label>
+              <label class="in in--dark">
+                <span class="in__k">Mobile *</span>
+                <span class="tel"><i>+91</i><input name="mobile" required inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" placeholder="98XXXXXXXX" /></span>
+              </label>
+              <label class="in in--dark">
+                <span class="in__k">Where *</span>
+                <select name="where" required>
+                  <option value="">Choose</option>
+                  <option>Jaipur — Tonk Road</option>
+                  <option>Ahmedabad — SG Highway</option>
+                  <option>Pune — Baner</option>
+                  <option>At my home / office</option>
+                </select>
+              </label>
+              <label class="in in--dark">
+                <span class="in__k">Date *</span>
+                <input type="date" name="date" id="tdDate" required />
+              </label>
+              <div class="in in--dark in--full">
+                <span class="in__k">Time</span>
+                <div class="chips chips--dark">
+                  <label><input type="radio" name="slot" value="Morning" checked /><span>Morning</span></label>
+                  <label><input type="radio" name="slot" value="Afternoon" /><span>Afternoon</span></label>
+                  <label><input type="radio" name="slot" value="Evening" /><span>Evening</span></label>
+                </div>
+              </div>
+              <p class="sf__err mono" id="tdErr" role="alert"></p>
+              <button class="btn btn--lime" type="submit"><span>Confirm my slot</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></button>
+            </div>
+            <div class="td__done">
+              <div class="sf__tick"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></div>
+              <h3>You're booked in.</h3>
+              <p id="tdMsg">We'll confirm on WhatsApp shortly.</p>
+            </div>
+          </form>
+        </div>
+
+        <div class="branches">
+          <article class="branch" data-reveal style="--d:.1s">
+            <span class="mono">Jaipur · Flagship</span>
+            <h3>Tonk Road</h3>
+            <p>Open daily, 10:00 – 20:00<br />120 cars on display</p>
+            <a class="link-arrow" href="#">Directions <span>→</span></a>
+          </article>
+          <article class="branch" data-reveal style="--d:.2s">
+            <span class="mono">Ahmedabad</span>
+            <h3>SG Highway</h3>
+            <p>Open daily, 10:00 – 20:00<br />95 cars on display</p>
+            <a class="link-arrow" href="#">Directions <span>→</span></a>
+          </article>
+          <article class="branch" data-reveal style="--d:.3s">
+            <span class="mono">Pune</span>
+            <h3>Baner</h3>
+            <p>Mon – Sat, 10:00 – 19:30<br />80 cars on display</p>
+            <a class="link-arrow" href="#">Directions <span>→</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__news">
+          <h3>New arrivals, before they hit the floor.</h3>
+          <form class="news" id="news">
+            <input type="email" placeholder="you@email.com" aria-label="Email address" required />
+            <button class="btn btn--lime btn--sm" type="submit"><span>Notify me</span></button>
+          </form>
+          <p class="news__ok mono" id="newsOk">You're on the list. We'll only write when it's worth it.</p>
+        </div>
+        <div class="footer__cols">
+          <div>
+            <h4 class="mono">Buy</h4>
+            <a href="#inventory">All cars</a><a href="#inventory" data-jump="suv">SUVs</a><a href="#inventory" data-jump="luxury">Luxury</a><a href="#finance">Car loans</a><a href="#finance">EMI calculator</a>
+          </div>
+          <div>
+            <h4 class="mono">Sell</h4>
+            <a href="#value">Price estimate</a><a href="#sell">Sell your car</a><a href="#sell">Exchange</a><a href="#inspection">Inspection</a>
+          </div>
+          <div>
+            <h4 class="mono">Brands</h4>
+            <a href="#inventory" data-brand="Hyundai">Hyundai</a><a href="#inventory" data-brand="BMW">BMW</a><a href="#inventory" data-brand="Audi">Audi</a><a href="#inventory" data-brand="Mercedes-Benz">Mercedes-Benz</a><a href="#inventory" data-brand="Land Rover">Land Rover</a>
+          </div>
+          <div>
+            <h4 class="mono">Company</h4>
+            <a href="#visit">Contact</a><a href="#faq">FAQ</a><a href="#">Privacy policy</a><a href="#">Terms &amp; conditions</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer__word" aria-hidden="true">Dharvika</div>
+      <div class="footer__bottom mono">
+        <span>© 2026 Dharvika Motors</span>
+        <span class="hide-sm">Certified pre-owned · Since 2009</span>
+        <a href="#top" class="totop">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp -->
+  <a class="wa" href="https://wa.me/919800012345?text=Hi%20Dharvika%20Motors" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5A12.4 12.4 0 0 0 5.3 22.2L3.6 28.4l6.4-1.7A12.4 12.4 0 1 0 16 3.5zm0 22.6c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-3.8 1 1-3.7-.2-.4A10.3 10.3 0 1 1 16 26.1zm5.7-7.7c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6.3-.5c.1-.2 0-.4 0-.5l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.8.5-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4z"/></svg>
+    <span>Chat with us</span>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>
