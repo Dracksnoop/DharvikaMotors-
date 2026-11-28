@@ -9,26 +9,29 @@
   const finePointer = matchMedia('(pointer: fine)').matches;
   const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');
   const goTo = sel => $(sel).scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
-  const WA_NUMBER = '919800012345'; // replace with the real WhatsApp business number
+  const WA_NUMBER = '918821843333'; // replace with the real WhatsApp business number
 
   /* ---------- Data ---------- */
-  const img = id => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=900&q=75`;
+  const img = key => `assets/cars/${key}.webp`;
   const CARS = [
-    { brand: 'Land Rover', name: 'Range Rover Sport', variant: '3.0 HSE Dynamic', year: 2020, km: 38200, fuel: 'Diesel', gear: 'Auto', owner: '1st owner', reg: 'RJ-14', price: 8950000, cat: ['suv', 'luxury'], img: '1563720223185-11003d516935', tag: 'New arrival' },
-    { brand: 'Audi', name: 'Audi Q5', variant: '45 TFSI Technology', year: 2021, km: 24800, fuel: 'Petrol', gear: 'Auto', owner: '1st owner', reg: 'GJ-01', price: 4190000, cat: ['suv', 'luxury'], img: '1517524008697-84bbe3c3fd98' },
-    { brand: 'BMW', name: 'BMW 5 Series', variant: '520d M Sport', year: 2020, km: 46500, fuel: 'Diesel', gear: 'Auto', owner: '1st owner', reg: 'MH-12', price: 4475000, cat: ['sedan', 'luxury'], img: '1546614042-7df3c24c9e5d' },
-    { brand: 'Hyundai', name: 'Hyundai Verna', variant: '1.5 SX(O) IVT', year: 2021, km: 31000, fuel: 'Petrol', gear: 'CVT', owner: '1st owner', reg: 'RJ-14', price: 1140000, cat: ['sedan'], img: '1619767886558-efdc259cde1a', tag: 'Price drop' },
-    { brand: 'Volkswagen', name: 'Volkswagen Polo', variant: 'GT TSI', year: 2019, km: 52300, fuel: 'Petrol', gear: 'DSG', owner: '2nd owner', reg: 'GJ-05', price: 695000, cat: ['hatch'], img: '1541899481282-d53bffe3c35d' },
-    { brand: 'Honda', name: 'Honda CR-V', variant: '2.0 AWD', year: 2019, km: 41000, fuel: 'Petrol', gear: 'CVT', owner: '1st owner', reg: 'MH-14', price: 2250000, cat: ['suv'], img: '1519641471654-76ce0107ad1b' },
-    { brand: 'Mercedes-Benz', name: 'Mercedes-AMG G 63', variant: '4MATIC', year: 2019, km: 18900, fuel: 'Petrol', gear: 'Auto', owner: '1st owner', reg: 'RJ-45', price: 18500000, cat: ['suv', 'luxury'], img: '1520031441872-265e4ff70366', tag: 'Rare find' },
-    { brand: 'BMW', name: 'BMW 4 Series', variant: '430i Coupé M Sport', year: 2019, km: 27400, fuel: 'Petrol', gear: 'Auto', owner: '1st owner', reg: 'MH-12', price: 4990000, cat: ['luxury'], img: '1502877338535-766e1452684a' },
+    { brand: 'Mahindra', name: 'Mahindra Thar', variant: 'LX 4x4 Hard Top', year: 2022, km: 22600, fuel: 'Diesel', gear: 'Manual', owner: '1st owner', reg: 'MP-09', price: 1490000, cat: ['suv'], img: 'thar', tag: 'New arrival' },
+    { brand: 'Hyundai', name: 'Hyundai Creta', variant: '1.6 SX Diesel', year: 2019, km: 48500, fuel: 'Diesel', gear: 'Manual', owner: '1st owner', reg: 'MP-09', price: 1120000, cat: ['suv'], img: 'creta' },
+    { brand: 'Kia', name: 'Kia Seltos', variant: '1.5 HTX IVT', year: 2021, km: 33700, fuel: 'Petrol', gear: 'CVT', owner: '1st owner', reg: 'MP-09', price: 1345000, cat: ['suv'], img: 'seltos' },
+    { brand: 'Maruti Suzuki', name: 'Maruti Suzuki Swift', variant: 'ZXi', year: 2021, km: 32000, fuel: 'Petrol', gear: 'Manual', owner: '1st owner', reg: 'MP-09', price: 595000, cat: ['hatch'], img: 'swift' },
+    { brand: 'Tata', name: 'Tata Nexon', variant: 'XZ+ Petrol', year: 2020, km: 41200, fuel: 'Petrol', gear: 'Manual', owner: '1st owner', reg: 'MP-09', price: 760000, cat: ['suv'], img: 'nexon', tag: 'Price drop' },
+    { brand: 'Maruti Suzuki', name: 'Maruti Suzuki Baleno', variant: 'Alpha', year: 2022, km: 21500, fuel: 'Petrol', gear: 'Manual', owner: '1st owner', reg: 'MP-09', price: 745000, cat: ['hatch'], img: 'baleno' },
+    { brand: 'Honda', name: 'Honda City', variant: 'V CVT', year: 2021, km: 36000, fuel: 'Petrol', gear: 'CVT', owner: '1st owner', reg: 'MP-09', price: 1090000, cat: ['sedan'], img: 'city' },
+    { brand: 'Maruti Suzuki', name: 'Maruti Suzuki Vitara Brezza', variant: 'ZXi+ AT', year: 2021, km: 27800, fuel: 'Petrol', gear: 'Auto', owner: '1st owner', reg: 'MP-09', price: 985000, cat: ['suv'], img: 'brezza' },
+    { brand: 'Maruti Suzuki', name: 'Maruti Suzuki Dzire', variant: 'VXi', year: 2019, km: 54000, fuel: 'Petrol', gear: 'Manual', owner: '2nd owner', reg: 'MP-09', price: 525000, cat: ['sedan'], img: 'dzire' },
+    { brand: 'Mahindra', name: 'Mahindra XUV700', variant: 'AX7 Diesel AT', year: 2022, km: 29800, fuel: 'Diesel', gear: 'Auto', owner: '1st owner', reg: 'MP-09', price: 1950000, cat: ['suv', 'premium'], img: 'xuv700' },
+    { brand: 'Toyota', name: 'Toyota Innova Crysta', variant: '2.4 ZX 7-seater', year: 2020, km: 62000, fuel: 'Diesel', gear: 'Manual', owner: '1st owner', reg: 'MP-09', price: 1990000, cat: ['muv', 'premium'], img: 'innova' },
+    { brand: 'Toyota', name: 'Toyota Fortuner', variant: '2.8 4x2 AT', year: 2021, km: 45000, fuel: 'Diesel', gear: 'Auto', owner: '1st owner', reg: 'MP-09', price: 3350000, cat: ['suv', 'premium'], img: 'fortuner', tag: 'Premium' },
   ];
 
   // Stock counts per brand (all 342 cars), shown in the brand strip
   const BRANDS = [
-    ['Maruti Suzuki', 64], ['Hyundai', 58], ['Mahindra', 41], ['Tata', 33], ['Kia', 27], ['Toyota', 24],
-    ['Honda', 22], ['Volkswagen', 15], ['Skoda', 12], ['MG', 11], ['BMW', 10], ['Mercedes-Benz', 9],
-    ['Audi', 8], ['Land Rover', 5], ['Jeep', 3],
+    ['Maruti Suzuki', 92], ['Hyundai', 61], ['Tata', 44], ['Mahindra', 41], ['Kia', 29], ['Toyota', 27],
+    ['Honda', 22], ['Renault', 9], ['MG', 8], ['Skoda', 5], ['Volkswagen', 4],
   ];
 
   const SELL_BRANDS = ['Maruti Suzuki', 'Hyundai', 'Tata', 'Mahindra', 'Kia', 'Toyota', 'Honda', 'Volkswagen', 'Skoda', 'MG', 'Renault', 'Nissan', 'Ford', 'Jeep', 'Citroën', 'BYD', 'Isuzu', 'Force Motors', 'BMW', 'Mercedes-Benz', 'Audi', 'Land Rover', 'Jaguar', 'Volvo', 'Lexus', 'Mini', 'Porsche', 'Other'];
@@ -133,7 +136,7 @@
         io.unobserve(en.target);
       });
     }, { threshold: 0.18, rootMargin: '0px 0px -6% 0px' });
-    $$('[data-reveal], [data-split], .cats, .footer__word').forEach(el => io.observe(el));
+    $$('[data-reveal], [data-split], .cats').forEach(el => io.observe(el));
 
     const countIO = new IntersectionObserver(entries => {
       entries.forEach(en => {
@@ -190,29 +193,25 @@
   const arrow = '<svg viewBox="0 0 20 20"><path d="M4 10h11M11 5l5 5-5 5"/></svg>';
 
   carsEl.innerHTML = CARS.map((c, i) => `
-    <article class="car pre" data-i="${i}" style="transition-delay:${(i % 4) * 80}ms" tabindex="0" aria-label="${c.year} ${c.name}, ${short(c.price)}. Book a test drive">
+    <article class="car pre" data-i="${i}" style="transition-delay:${(i % 4) * 80}ms" tabindex="0" aria-label="${c.year} ${c.name} ${c.variant}, ${short(c.price)}. Book a test drive">
       <div class="car__media">
         <img src="${img(c.img)}" alt="${c.year} ${c.name} ${c.variant}" loading="lazy" />
-        <span class="badge mono">${check} 212 / 212 passed</span>
-        ${c.tag ? `<span class="badge badge--new mono">${c.tag}</span>` : ''}
+        <span class="car__check">${check} 212-point checked</span>
+        ${c.tag ? `<span class="car__tag mono">${c.tag}</span>` : ''}
         <button class="fav" type="button" aria-label="Save ${c.name}" aria-pressed="false">${heart}</button>
       </div>
       <div class="car__body">
-        <h3 class="car__name">${c.name}</h3>
-        <p class="car__variant">${c.variant}</p>
-        <div class="car__meta mono"><span>${c.owner}</span><span>${c.reg}</span></div>
-        <dl class="specs mono">
-          <div><dt>Year</dt><dd>${c.year}</dd></div>
-          <div><dt>KM</dt><dd>${c.km.toLocaleString('en-IN')}</dd></div>
-          <div><dt>Fuel</dt><dd>${c.fuel}</dd></div>
-          <div><dt>Gear</dt><dd>${c.gear}</dd></div>
-        </dl>
+        <p class="car__brand mono">${c.brand} <i></i> ${c.year}</p>
+        <h3 class="car__name">${c.name.replace(c.brand + ' ', '')} <span>${c.variant}</span></h3>
+        <ul class="car__specs">
+          <li>${c.km.toLocaleString('en-IN')} km</li><li>${c.fuel}</li><li>${c.gear}</li><li>${c.owner}</li>
+        </ul>
         <div class="car__foot">
-          <div>
+          <div class="car__price">
             <strong class="price">${short(c.price)}</strong>
-            <span class="emi mono">EMI from ${inr(Math.round(emiFor(c.price) / 100) * 100)}/mo</span>
+            <span class="car__emi">EMI ${inr(Math.round(emiFor(c.price) / 100) * 100)}/mo</span>
           </div>
-          <span class="car__go" aria-hidden="true">${arrow}</span>
+          <span class="car__cta">Test drive ${arrow}</span>
         </div>
       </div>
     </article>`).join('');
@@ -254,8 +253,8 @@
 
   // Filters: body type + budget + brand + text query
   const state = { body: 'all', budget: 'all', brand: null, q: '' };
-  const inBudget = (p, b) => b === 'all' || (b === 'u10' && p < 1e6) || (b === '10-25' && p >= 1e6 && p < 2.5e6) ||
-    (b === '25-50' && p >= 2.5e6 && p < 5e6) || (b === '50+' && p >= 5e6);
+  const inBudget = (p, b) => b === 'all' || (b === 'u7' && p < 7e5) || (b === '7-12' && p >= 7e5 && p < 1.2e6) ||
+    (b === '12-20' && p >= 1.2e6 && p < 2e6) || (b === '20+' && p >= 2e6);
   let filterTimer;
 
   function applyFilters() {
@@ -284,6 +283,8 @@
         if (show) { const d = k++ * 70; setTimeout(() => el.classList.remove('is-out'), 30 + d); }
       });
       $('#carsEmpty').hidden = k > 0;
+      $('#carCount').textContent = k + (k === 1 ? ' car' : ' cars');
+      carsEl.scrollLeft = 0;
     }, reduced ? 0 : 360);
   }
   $$('#filters button').forEach(b => b.addEventListener('click', () => { state.body = b.dataset.filter; applyFilters(); }));
@@ -306,73 +307,12 @@
     applyFilters(); goTo('#inventory');
   }));
 
-  /* ---------- Hero gallery ---------- */
-  const HERO = [
-    { name: 'Porsche Panamera 4', spec: '2019 · 31,400 km · Petrol · ₹1.12 Cr', car: '2019 Porsche Panamera 4' },
-    { name: 'Range Rover Sport HSE', spec: '2020 · 38,200 km · Diesel · ₹89.5 L', car: '2020 Range Rover Sport 3.0 HSE Dynamic' },
-    { name: 'BMW 520d M Sport', spec: '2020 · 46,500 km · Diesel · ₹44.75 L', car: '2020 BMW 5 Series 520d M Sport' },
-    { name: 'Mercedes-AMG G 63', spec: '2019 · 18,900 km · Petrol · ₹1.85 Cr', car: '2019 Mercedes-AMG G 63 4MATIC' },
-    { name: 'Audi RS 7 Sportback', spec: '2021 · 22,600 km · Petrol · ₹1.24 Cr', car: '2021 Audi RS 7 Sportback' },
-  ];
-  const hero = $('#hero'), slides = $$('.slide', hero), thumbs = $$('.thumb', hero), heroNow = $('#heroNow');
-  let slideIdx = 0, swapTimer;
-  function showSlide(n) {
-    n = (n + slides.length) % slides.length;
-    if (n === slideIdx) return;
-    slideIdx = n;
-    slides.forEach((s, i) => s.classList.toggle('is-active', i === n));
-    thumbs.forEach((t, i) => t.classList.toggle('is-active', i === n));
-    heroNow.classList.add('is-swapping');
-    clearTimeout(swapTimer);
-    swapTimer = setTimeout(() => {
-      const d = HERO[n];
-      $('#nowIdx').textContent = String(n + 1).padStart(2, '0');
-      $('#nowName').textContent = d.name;
-      $('#nowSpec').textContent = d.spec;
-      $('#nowLink').dataset.car = d.car;
-      heroNow.classList.remove('is-swapping');
-    }, 380);
-    // keep the active thumb visible on narrow screens
-    const strip = $('#thumbs');
-    if (strip.scrollWidth > strip.clientWidth) strip.scrollTo({ left: thumbs[n].offsetLeft - 20, behavior: 'smooth' });
-  }
-  thumbs.forEach((t, i) => t.addEventListener('click', () => showSlide(i)));
-  // Auto-advance when the active thumb's progress bar finishes (skipped for reduced motion)
-  if (!reduced) $('#thumbs').addEventListener('animationend', e => {
-    if (e.target.classList.contains('thumb__bar')) showSlide(slideIdx + 1);
-  });
-  $('#thumbs').addEventListener('mouseenter', () => hero.classList.add('is-paused'));
-  $('#thumbs').addEventListener('mouseleave', () => hero.classList.remove('is-paused'));
-  document.addEventListener('visibilitychange', () => hero.classList.toggle('is-paused', document.hidden));
-  // swipe on touch screens
-  let touchX = null;
-  hero.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
-  hero.addEventListener('touchend', e => {
-    if (touchX === null) return;
-    const dx = e.changedTouches[0].clientX - touchX;
-    if (Math.abs(dx) > 50 && !e.target.closest('#thumbs')) showSlide(slideIdx + (dx < 0 ? 1 : -1));
-    touchX = null;
-  });
+  /* ---------- Hero ---------- */
+  const hero = $('#hero');
 
   $('#fReg').addEventListener('input', e => {
     const el = e.target, p = el.selectionStart; el.value = el.value.toUpperCase(); el.setSelectionRange(p, p);
   });
-
-  /* ---------- Custom cursor over cars ---------- */
-  if (finePointer && !reduced) {
-    const cur = $('#cursor');
-    let x = -200, y = -200, tx = -200, ty = -200, s = 0, ts = 0;
-    addEventListener('mousemove', e => { tx = e.clientX; ty = e.clientY; });
-    carsEl.addEventListener('mouseover', e => {
-      ts = e.target.closest('.fav') ? 0 : e.target.closest('.car') ? 1 : 0;
-    });
-    carsEl.addEventListener('mouseleave', () => (ts = 0));
-    (function loop() {
-      x += (tx - x) * 0.2; y += (ty - y) * 0.2; s += (ts - s) * 0.18;
-      cur.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${s.toFixed(3)})`;
-      requestAnimationFrame(loop);
-    })();
-  }
 
   /* ---------- Magnetic buttons ---------- */
   if (finePointer && !reduced) {
@@ -380,9 +320,9 @@
       el.addEventListener('mousemove', e => {
         const r = el.getBoundingClientRect();
         const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
-        el.style.transform = `translate(${dx * 0.18}px, ${dy * 0.3}px)`;
+        el.style.translate = `${dx * 0.18}px ${dy * 0.3}px`;
       });
-      el.addEventListener('mouseleave', () => (el.style.transform = ''));
+      el.addEventListener('mouseleave', () => (el.style.translate = ''));
     });
   }
 
@@ -783,7 +723,7 @@
     lastY = y;
 
     if (!reduced) {
-      if (y < hero.offsetHeight) heroSlides.style.transform = `translate3d(0, ${(y * 0.3).toFixed(1)}px, 0)`;
+      if (y < hero.offsetHeight && innerWidth > 760) heroSlides.style.transform = `translate3d(0, ${(y * 0.3).toFixed(1)}px, 0)`;
       const sr = storyImg.parentElement.getBoundingClientRect();
       if (sr.bottom > 0 && sr.top < vh) {
         const p = 1 - (sr.bottom) / (vh + sr.height);
