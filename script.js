@@ -34,7 +34,6 @@
     ['Honda', 22], ['Renault', 9], ['MG', 8], ['Skoda', 5], ['Volkswagen', 4],
   ];
 
-  const SELL_BRANDS = ['Maruti Suzuki', 'Hyundai', 'Tata', 'Mahindra', 'Kia', 'Toyota', 'Honda', 'Volkswagen', 'Skoda', 'MG', 'Renault', 'Nissan', 'Ford', 'Jeep', 'Citroën', 'BYD', 'Isuzu', 'Force Motors', 'BMW', 'Mercedes-Benz', 'Audi', 'Land Rover', 'Jaguar', 'Volvo', 'Lexus', 'Mini', 'Porsche', 'Other'];
 
   const STEPS = {
     buy: {
@@ -112,18 +111,41 @@
   /* ---------- Loader ---------- */
   const loader = $('#loader');
   document.body.classList.add('is-loading');
+  // Instrument-cluster loader: speedo needle sweeps while a mechanical odometer rolls.
   function runLoader(done) {
-    const num = $('#loaderNum'), bar = $('#loaderBar');
-    const dur = reduced ? 200 : 1500;
+    const drums = $$('#odo .odo__d'), strips = drums.map(d => $('i', d));
+    const needle = $('#loaderNeedle'), arc = $('#loaderArc'), pct = $('#loaderPct');
+    const FROM = 18492.0, TO = 18500.0;           // odometer reading in km (5 digits + tenths)
+    const PLACES = [10000, 1000, 100, 10, 1, 0.1]; // one drum per place value
+    const dur = reduced ? 200 : 2000;
     const t0 = performance.now();
     const ease = t => 1 - Math.pow(1 - t, 3);
+    // A real odometer only turns a drum while the drum to its right rolls from 9 to 0,
+    // so work right-to-left: the tenths drum spins freely, each drum to its left follows.
+    const drumPositions = v => {
+      const pos = [];
+      pos[PLACES.length - 1] = (v * 10) % 10;
+      for (let i = PLACES.length - 2; i >= 0; i--) {
+        const digit = Math.floor(v / PLACES[i] + 1e-9) % 10;
+        pos[i] = digit + Math.max(0, pos[i + 1] - 9);
+      }
+      return pos;
+    };
+    let last = FROM;
     (function tick(now) {
-      const p = clamp((now - t0) / dur);
-      const e = ease(p);
-      num.textContent = Math.round(e * 100);
-      bar.style.transform = `scaleX(${e})`;
+      const p = clamp((now - t0) / dur), e = ease(p);
+      const v = p >= 1 ? TO : FROM + (TO - FROM) * e;
+      const speed = Math.abs(v - last); last = v;
+      const pos = drumPositions(v);
+      strips.forEach((s, i) => {
+        s.style.transform = `translateY(${(-pos[i] * 1.3).toFixed(3)}em)`;
+        drums[i].classList.toggle('is-fast', i >= 4 && speed / PLACES[i] > 0.35);
+      });
+      needle.setAttribute('transform', `rotate(${(-120 + e * 240).toFixed(2)} 150 150)`);
+      arc.style.strokeDashoffset = 1 - e;
+      pct.textContent = Math.round(e * 100) + '%';
       if (p < 1) requestAnimationFrame(tick);
-      else setTimeout(done, reduced ? 0 : 250);
+      else { drums.forEach(d => d.classList.remove('is-fast')); setTimeout(done, reduced ? 0 : 350); }
     })(t0);
   }
 
@@ -211,7 +233,7 @@
             <strong class="price">${short(c.price)}</strong>
             <span class="car__emi">EMI ${inr(Math.round(emiFor(c.price) / 100) * 100)}/mo</span>
           </div>
-          <span class="car__cta">Test drive ${arrow}</span>
+          <span class="car__cta">View car ${arrow}</span>
         </div>
       </div>
     </article>`).join('');
@@ -245,7 +267,7 @@
   }
   cardEls.forEach(el => {
     const c = CARS[+el.dataset.i];
-    const go = () => bookTestDrive(`${c.year} ${c.name} ${c.variant}`);
+    const go = () => { location.href = `car.html?id=${encodeURIComponent(c.img)}`; };
     el.addEventListener('click', go);
     el.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
   });
@@ -310,9 +332,6 @@
   /* ---------- Hero ---------- */
   const hero = $('#hero');
 
-  $('#fReg').addEventListener('input', e => {
-    const el = e.target, p = el.selectionStart; el.value = el.value.toUpperCase(); el.setSelectionRange(p, p);
-  });
 
   /* ---------- Magnetic buttons ---------- */
   if (finePointer && !reduced) {
@@ -482,41 +501,7 @@
     if (en[0].isIntersecting) { setTimeout(valuate, 250); o.disconnect(); }
   }, { threshold: 0.35 }).observe($('.value__card'));
 
-  /* ---------- Sell form (3 steps) ---------- */
-  const sf = $('#sellForm');
-  const panels = $$('.sf__panel', sf);
-  const stepTags = $$('.sf__steps > span[data-s]', sf);
-  const sfNext = $('#sfNext'), sfBack = $('#sfBack'), sfErr = $('#sfErr');
-  let step = 0;
-
-  $('#fBrand').innerHTML += SELL_BRANDS.map(b => `<option>${b}</option>`).join('');
-  const years = [];
-  for (let y = 2025; y >= 2009; y--) years.push(`<option>${y}</option>`);
-  years.push('<option>Before 2009</option>');
-  $('#fMfg').innerHTML += years.join('');
-  $('#fRegYear').innerHTML += years.join('');
-
-  // Estimator → form hand-off
-  $('#toSellForm').addEventListener('click', e => {
-    e.preventDefault();
-    const brand = vBrand.options[vBrand.selectedIndex].text;
-    if ([...$('#fBrand').options].some(o => o.text === brand)) $('#fBrand').value = brand;
-    $('#fMfg').value = vYear.value;
-    goTo('#sell');
-  });
-
-  // Indian number formatting for expected price
-  $('#fPrice').addEventListener('input', e => {
-    const digits = e.target.value.replace(/\D/g, '').slice(0, 9);
-    e.target.value = digits ? (+digits).toLocaleString('en-IN') : '';
-  });
-  $$('input[inputmode="numeric"][maxlength="10"]').forEach(el =>
-    el.addEventListener('input', () => { el.value = el.value.replace(/\D/g, '').slice(0, 10); }));
-  const fSame = $('#fSame'), fMobile = $('#fMobile'), fWa = $('#fWa');
-  const syncWa = () => { if (fSame.checked) { fWa.value = fMobile.value; fWa.closest('.in').classList.remove('is-invalid'); } fWa.readOnly = fSame.checked; };
-  fSame.addEventListener('change', syncWa);
-  fMobile.addEventListener('input', syncWa);
-
+  /* ---------- Form validation (test drive) ---------- */
   // Validation shared by both forms
   const MOBILE = /^[6-9]\d{9}$/;
   function validate(scope, errEl) {
@@ -540,65 +525,6 @@
   }
   // Clear invalid state as the user fixes things
   $$('form .in').forEach(w => ['input', 'change'].forEach(ev => w.addEventListener(ev, () => w.classList.remove('is-invalid'))));
-
-  function goStep(n) {
-    step = n;
-    panels.forEach((p, i) => {
-      p.classList.toggle('is-active', i === n);
-      p.classList.toggle('is-left', i < n);
-      p.toggleAttribute('inert', i !== n);
-    });
-    stepTags.forEach((t, i) => {
-      t.classList.toggle('is-active', i === n);
-      t.classList.toggle('is-done', i < n);
-      t.querySelector('i').textContent = i < n ? '✓' : i + 1;
-    });
-    $('#sfBar').style.width = ((n + 1) / 3) * 100 + '%';
-    sfBack.disabled = n === 0;
-    sfNext.querySelector('span').textContent = n === 2 ? 'Submit details' : 'Continue';
-    sfErr.textContent = '';
-    const top = $('.sell__card').getBoundingClientRect().top;
-    if (top < 0) $('.sell__card').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
-  }
-  goStep(0);
-  sfBack.addEventListener('click', () => step > 0 && goStep(step - 1));
-  sfNext.addEventListener('click', () => {
-    if (!validate(panels[step], sfErr)) return;
-    if (step < 2) return goStep(step + 1);
-    submitSell();
-  });
-  sf.addEventListener('submit', e => { e.preventDefault(); sfNext.click(); });
-  sf.addEventListener('keydown', e => {
-    if (e.key === 'Enter' && e.target.tagName === 'INPUT' && e.target.type !== 'checkbox') { e.preventDefault(); sfNext.click(); }
-  });
-
-  function submitSell() {
-    const data = Object.fromEntries(new FormData(sf));
-    data.extra = new FormData(sf).getAll('extra').join(', ');
-    // TODO: send `data` to your backend / CRM / email service here.
-    console.info('Sell request', data);
-    const ref = 'DV-' + String(Date.now()).slice(-6);
-    $('#sfName').textContent = (data.name || 'there').split(' ')[0];
-    $('#sfRef').textContent = ref;
-    const text = `Hi Dharvika Motors, I'd like to sell my car (ref ${ref}).\n` +
-      `${data.mfg} ${data.brand} ${data.model} ${data.variant}, ${data.fuel}, ${data.gear}\n` +
-      `Reg: ${data.reg} (${data.state}, ${data.regYear}) · ${data.km} km · ${data.owner} owner\n` +
-      `Expected: ₹${data.price}\nName: ${data.name}, ${data.city}`;
-    let wa = $('#sfWa');
-    if (!wa) {
-      wa = document.createElement('a');
-      wa.id = 'sfWa'; wa.className = 'btn btn--dark'; wa.target = '_blank'; wa.rel = 'noopener';
-      wa.innerHTML = '<span>Also send on WhatsApp</span>';
-      $('#sfAgain').before(wa, document.createElement('br'), document.createElement('br'));
-    }
-    wa.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
-    sf.classList.add('is-done');
-  }
-  $('#sfAgain').addEventListener('click', () => {
-    sf.reset(); syncWa();
-    sf.classList.remove('is-done');
-    goStep(0);
-  });
 
   /* ---------- Finance: EMI calculator ---------- */
   const eP = $('#eP'), eD = $('#eD'), eR = $('#eR'), eT = $('#eT');

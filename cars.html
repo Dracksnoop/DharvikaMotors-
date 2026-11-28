@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Used Cars in Indore — Dharvika Motors</title>
+  <meta name="description" content="Browse certified pre-owned cars in Indore. Filter by budget, brand, body type, fuel and more. Every car passes a 212-point inspection and comes with a 7-day money-back promise." />
+  <meta name="theme-color" content="#050505" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Saira:ital,wdth,wght@0,100..112,300..700;1,100..112,300..700&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="shop.css" />
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="shop-page">
+
+  <header class="nav is-scrolled nav--solid" id="nav">
+    <div class="container nav__inner">
+      <a class="brand" href="index.html" aria-label="Dharvika Motors home">
+        <img class="brand__logo brand__logo--light" src="assets/logo-mark-light.webp" width="720" height="160" alt="Dharvika Motors" />
+        <img class="brand__logo brand__logo--dark" src="assets/logo-mark-dark.webp" width="720" height="160" alt="" aria-hidden="true" />
+      </a>
+      <nav class="nav__links" aria-label="Primary">
+        <a href="cars.html" aria-current="page">Buy a car</a>
+        <a href="sell.html">Sell your car</a>
+        <a href="index.html#finance">Finance</a>
+        <a href="index.html#inspection">Inspection</a>
+        <a href="index.html#faq">FAQ</a>
+        <a href="index.html#visit">Contact</a>
+      </nav>
+      <div class="nav__cta">
+        <a class="nav__phone mono" href="tel:+918821843333">+91 88218 43333</a>
+        <a class="btn btn--dark btn--sm" href="sell.html"><span>Sell your car</span></a>
+      </div>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <div class="menu" id="menu">
+    <nav class="menu__links">
+      <a href="cars.html"><span class="mono">01</span>Buy a car</a>
+      <a href="sell.html"><span class="mono">02</span>Sell your car</a>
+      <a href="index.html#finance"><span class="mono">03</span>Finance</a>
+      <a href="index.html#inspection"><span class="mono">04</span>Inspection</a>
+      <a href="index.html#faq"><span class="mono">05</span>FAQ</a>
+      <a href="index.html#visit"><span class="mono">06</span>Contact</a>
+    </nav>
+    <a class="menu__phone mono" href="tel:+918821843333">+91 88218 43333</a>
+  </div>
+
+  <main id="top" class="shop">
+
+    <!-- Head -->
+    <section class="shop-head">
+      <div class="container">
+        <nav class="crumbs mono" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span aria-current="page">Buy a car</span></nav>
+        <div class="shop-head__row">
+          <div>
+            <h1 class="shop-head__title">Used cars in <em>Indore.</em></h1>
+            <p class="shop-head__sub"><b id="headCount">24</b> certified cars · every one passed our 212-point check · 7-day money-back promise</p>
+          </div>
+          <label class="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" id="q" placeholder="Search Creta, Fortuner, diesel…" autocomplete="off" aria-label="Search cars" />
+            <kbd class="mono" aria-hidden="true">/</kbd>
+          </label>
+        </div>
+        <div class="cats-row" id="catsRow" role="group" aria-label="Body type">
+          <button type="button" data-body="" class="is-on"><svg viewBox="0 0 48 24"><path d="M4 17h40M7 17c0-2 1.5-3.4 4-4l6-1.3 5-4c.8-.6 1.8-1 2.8-1h6.4c1.3 0 2.5.6 3.3 1.5l3.5 3.8c2.6.4 4.6 1.7 4.6 4.3"/><circle cx="14" cy="17.5" r="3"/><circle cx="35" cy="17.5" r="3"/></svg>All cars</button>
+          <button type="button" data-body="Hatchback"><svg viewBox="0 0 48 24"><path d="M5 17h38M8 17c0-2.5 1.2-4 3.5-4.6L17 11l5-5c.7-.6 1.6-1 2.6-1H33c1.5 0 2.8.9 3.4 2.2L40 13c1.6.6 2.6 2 2.6 4"/><circle cx="15" cy="17.5" r="3"/><circle cx="34" cy="17.5" r="3"/></svg>Hatchback</button>
+          <button type="button" data-body="Sedan"><svg viewBox="0 0 48 24"><path d="M3 17h42M6 17c0-2 1.4-3.2 3.6-3.6L16 12l5-4.5c.8-.7 1.8-1 2.8-1h6c1.2 0 2.3.5 3 1.4L37 12l5 1c1.6.4 2.6 1.8 2.6 3.4"/><circle cx="13" cy="17.5" r="3"/><circle cx="36" cy="17.5" r="3"/></svg>Sedan</button>
+          <button type="button" data-body="SUV"><svg viewBox="0 0 48 24"><path d="M4 17h40M6 17v-4c0-1.5 1-2.6 2.5-2.9L14 9l4-4.5c.6-.6 1.4-1 2.3-1h14c1 0 1.9.5 2.4 1.3L40 9.5c1.8.4 3 1.9 3 3.7V17"/><circle cx="14" cy="17.5" r="3.4"/><circle cx="35" cy="17.5" r="3.4"/></svg>SUV</button>
+          <button type="button" data-body="MUV"><svg viewBox="0 0 48 24"><path d="M4 17h40M6 17v-5c0-1.4.9-2.5 2.3-2.8L13 8l4.4-4c.6-.5 1.3-.8 2.1-.8H38c1.3 0 2.4.9 2.7 2.2L43 13v4"/><circle cx="14" cy="17.5" r="3"/><circle cx="35" cy="17.5" r="3"/></svg>MUV</button>
+          <button type="button" data-body="Premium"><svg viewBox="0 0 48 24"><path d="M24 3l3 6 6.6 1-4.8 4.6 1.2 6.4L24 18l-6 3 1.2-6.4L14.4 10l6.6-1z"/></svg>Premium</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Body -->
+    <section class="shop-body container">
+      <aside class="fp" id="fp" aria-label="Filters">
+        <div class="fp__head">
+          <b>Filters</b>
+          <button type="button" class="fp__clear mono" id="clearAll">Clear all</button>
+          <button type="button" class="fp__close" id="fpClose" aria-label="Close filters"><svg viewBox="0 0 20 20"><path d="M5 5l10 10M15 5 5 15"/></svg></button>
+        </div>
+        <div class="fp__scroll">
+          <details class="fg" open>
+            <summary>Budget<i></i></summary>
+            <div class="fg__body">
+              <div class="dual" id="dual">
+                <div class="dual__track"><i id="dualFill"></i></div>
+                <input type="range" id="pMin" min="300000" max="4000000" step="25000" value="300000" aria-label="Minimum price" />
+                <input type="range" id="pMax" min="300000" max="4000000" step="25000" value="4000000" aria-label="Maximum price" />
+              </div>
+              <div class="dual__vals"><span id="pMinOut">₹3 L</span><span id="pMaxOut">₹40 L+</span></div>
+              <div class="qb" id="quickBudget">
+                <button type="button" data-min="0" data-max="500000">Under 5 L</button>
+                <button type="button" data-min="500000" data-max="1000000">5 – 10 L</button>
+                <button type="button" data-min="1000000" data-max="1500000">10 – 15 L</button>
+                <button type="button" data-min="1500000" data-max="2000000">15 – 20 L</button>
+                <button type="button" data-min="2000000" data-max="4000000">20 L +</button>
+              </div>
+            </div>
+          </details>
+          <details class="fg" open>
+            <summary>Brand<i></i></summary>
+            <div class="fg__body"><div class="fcheck" data-key="brand"></div></div>
+          </details>
+          <details class="fg" open>
+            <summary>Body type<i></i></summary>
+            <div class="fg__body"><div class="fcheck" data-key="body"></div></div>
+          </details>
+          <details class="fg" open>
+            <summary>Fuel<i></i></summary>
+            <div class="fg__body"><div class="fcheck" data-key="fuel"></div></div>
+          </details>
+          <details class="fg" open>
+            <summary>Transmission<i></i></summary>
+            <div class="fg__body"><div class="fcheck fcheck--pills" data-key="gear"></div></div>
+          </details>
+          <details class="fg">
+            <summary>Model year<i></i></summary>
+            <div class="fg__body">
+              <div class="fr"><span>From</span><b id="yearOut">Any year</b></div>
+              <input class="range" type="range" id="yearMin" min="2017" max="2025" step="1" value="2017" aria-label="Oldest model year" />
+            </div>
+          </details>
+          <details class="fg">
+            <summary>Kilometres driven<i></i></summary>
+            <div class="fg__body">
+              <div class="fr"><span>Up to</span><b id="kmOut">Any</b></div>
+              <input class="range" type="range" id="kmMax" min="10000" max="70000" step="5000" value="70000" aria-label="Maximum kilometres" />
+            </div>
+          </details>
+          <details class="fg">
+            <summary>Owners<i></i></summary>
+            <div class="fg__body"><div class="fcheck fcheck--pills" data-key="owner"></div></div>
+          </details>
+          <details class="fg">
+            <summary>Seats<i></i></summary>
+            <div class="fg__body"><div class="fcheck fcheck--pills" data-key="seats"></div></div>
+          </details>
+        </div>
+        <div class="fp__foot"><button type="button" class="btn btn--lime" id="fpApply"><span>Show <b id="fpCount">24</b> cars</span></button></div>
+      </aside>
+      <div class="fp-scrim" id="fpScrim"></div>
+
+      <div class="results">
+        <div class="rbar">
+          <button type="button" class="rbar__filters" id="openFilters"><svg viewBox="0 0 20 20"><path d="M3 5h14M6 10h8M8.5 15h3"/></svg>Filters <b id="filterBadge" hidden>0</b></button>
+          <p class="rbar__count"><b id="count">24</b> <span id="countLbl">cars</span></p>
+          <button type="button" class="rbar__saved" id="savedToggle" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.6 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.4 0 5.6 3.5 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg>Saved <b id="savedCount">0</b></button>
+          <label class="sort"><span class="mono">Sort</span>
+            <select id="sort">
+              <option value="rec">Recommended</option>
+              <option value="price-asc">Price: low to high</option>
+              <option value="price-desc">Price: high to low</option>
+              <option value="year-desc">Newest first</option>
+              <option value="km-asc">Lowest km first</option>
+            </select>
+          </label>
+          <div class="view" role="group" aria-label="Layout">
+            <button type="button" data-view="grid" class="is-on" aria-label="Grid view"><svg viewBox="0 0 20 20"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="11" y="3" width="6" height="6" rx="1"/><rect x="3" y="11" width="6" height="6" rx="1"/><rect x="11" y="11" width="6" height="6" rx="1"/></svg></button>
+            <button type="button" data-view="list" aria-label="List view"><svg viewBox="0 0 20 20"><rect x="3" y="4" width="5" height="4" rx="1"/><rect x="3" y="12" width="5" height="4" rx="1"/><path d="M11 6h6M11 14h6"/></svg></button>
+          </div>
+        </div>
+        <div class="chipsbar" id="chipsbar"></div>
+
+        <div class="grid" id="grid" aria-live="polite"></div>
+        <div class="empty" id="empty" hidden>
+          <svg viewBox="0 0 48 24" aria-hidden="true"><path d="M4 17h40M7 17c0-2 1.5-3.4 4-4l6-1.3 5-4c.8-.6 1.8-1 2.8-1h6.4c1.3 0 2.5.6 3.3 1.5l3.5 3.8c2.6.4 4.6 1.7 4.6 4.3"/><circle cx="14" cy="17.5" r="3"/><circle cx="35" cy="17.5" r="3"/></svg>
+          <h2>No cars match those filters.</h2>
+          <p>Try widening your budget or removing a filter. New cars arrive every week — tell us what you want and we'll find it.</p>
+          <div class="empty__ctas">
+            <button type="button" class="btn btn--dark" id="emptyClear"><span>Clear all filters</span></button>
+            <a class="btn btn--ghost" href="https://wa.me/918821843333?text=Hi%20Dharvika%20Motors%2C%20I%27m%20looking%20for%20a%20car." target="_blank" rel="noopener"><span>Ask us on WhatsApp</span></a>
+          </div>
+        </div>
+        <div class="more"><button type="button" class="btn btn--ghost" id="loadMore" hidden><span>Show more cars</span></button></div>
+
+        <aside class="promo">
+          <div><p class="mono">Selling too?</p><h3>Exchange your old car and pay only the difference.</h3></div>
+          <a class="btn btn--lime" href="sell.html"><span>Value my car</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Compare tray -->
+  <div class="tray" id="tray" aria-live="polite">
+    <div class="container tray__inner">
+      <div class="tray__slots" id="traySlots"></div>
+      <div class="tray__actions">
+        <button type="button" class="tray__clear mono" id="trayClear">Clear</button>
+        <button type="button" class="btn btn--lime btn--sm" id="trayGo"><span>Compare</span></button>
+      </div>
+    </div>
+  </div>
+  <div class="modal" id="cmp" role="dialog" aria-modal="true" aria-labelledby="cmpTitle" hidden>
+    <div class="modal__box modal__box--wide">
+      <div class="modal__head"><h2 id="cmpTitle">Compare cars</h2><button type="button" class="modal__x" data-close aria-label="Close"><svg viewBox="0 0 20 20"><path d="M5 5l10 10M15 5 5 15"/></svg></button></div>
+      <div class="cmp" id="cmpBody"></div>
+    </div>
+  </div>
+
+  <footer class="footer footer--slim">
+    <div class="container">
+      <div class="footer__brand"><img src="assets/logo-light.webp" width="1200" height="408" alt="Dharvika Motors — Buy, Sell, Exchange. Pre-owned cars." loading="lazy" /></div>
+      <p class="footer__addr">79, Swami Vivekanand Nagar, Telephone Square, Indore, Madhya Pradesh 452016 &nbsp;·&nbsp; <a href="tel:+918821843333">+91 88218 43333</a></p>
+      <details class="credits"><summary class="mono">Photo credits</summary><p>Car photos from Wikimedia Commons, used under Creative Commons licences.</p><ul id="creditList"></ul></details>
+      <div class="footer__bottom mono">
+        <span>© 2026 Dharvika Motors</span>
+        <a href="index.html">Home</a>
+        <a href="#top" class="totop">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="cars-data.js"></script>
+  <script src="shop-common.js"></script>
+  <script src="cars.js"></script>
+</body>
+</html>

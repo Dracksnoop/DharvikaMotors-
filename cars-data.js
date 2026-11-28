@@ -1,0 +1,73 @@
+/* Dharvika Motors — shared inventory data + helpers for cars.html and car.html.
+   Prices, kilometres and stock are sample data: replace with the live inventory. */
+window.DM = (() => {
+  const F = {
+    base: ['Power steering', 'Power windows', 'Central locking', 'ABS with EBD', 'Dual airbags'],
+    mid: ['Touchscreen infotainment', 'Android Auto & Apple CarPlay', 'Rear parking sensors', 'Steering-mounted controls', 'Alloy wheels'],
+    high: ['Reverse camera', 'Automatic climate control', 'Push-button start', 'Cruise control', 'LED headlamps'],
+    top: ['Electric sunroof', 'Connected car tech', 'Wireless charger', 'Ventilated front seats', '6 airbags'],
+  };
+  const feat = (lvl, extra = []) => [...F.base, ...(lvl > 0 ? F.mid : []), ...(lvl > 1 ? F.high : []), ...(lvl > 2 ? F.top : []), ...extra];
+
+  // id = photo file in assets/cars/<id>.webp
+  const CARS = [
+    { id: 'thar', brand: 'Mahindra', model: 'Thar', variant: 'LX 4x4 Hard Top', year: 2022, km: 22600, fuel: 'Diesel', gear: 'Manual', owner: 1, price: 1490000, body: 'SUV', seats: 4, color: 'Napoli Black', engine: 2184, power: 130, mileage: 15.2, tag: 'New arrival', features: feat(2, ['4x4 with low-range', 'Hard top', 'Washable interior']), notes: ['Original paint', 'Tyres 85% left'] },
+    { id: 'creta', brand: 'Hyundai', model: 'Creta', variant: '1.6 SX Diesel', year: 2019, km: 48500, fuel: 'Diesel', gear: 'Manual', owner: 1, price: 1120000, body: 'SUV', seats: 5, color: 'Passion Red', engine: 1582, power: 126, mileage: 19.1, features: feat(2, ['Electric sunroof', 'Rear AC vents']), notes: ['Rear bumper repainted', 'Tyres 70% left'] },
+    { id: 'seltos', brand: 'Kia', model: 'Seltos', variant: '1.5 HTX IVT', year: 2021, km: 33700, fuel: 'Petrol', gear: 'Automatic', owner: 1, price: 1345000, body: 'SUV', seats: 5, color: 'Intense Blue', engine: 1497, power: 113, mileage: 16.5, features: feat(3), notes: ['Original paint', 'Tyres 80% left'] },
+    { id: 'swift', brand: 'Maruti Suzuki', model: 'Swift', variant: 'ZXi', year: 2021, km: 32000, fuel: 'Petrol', gear: 'Manual', owner: 1, price: 595000, body: 'Hatchback', seats: 5, color: 'Solid Fire Red', engine: 1197, power: 89, mileage: 23.2, features: feat(1, ['Projector headlamps']), notes: ['Original paint', 'New battery (2025)'] },
+    { id: 'nexon', brand: 'Tata', model: 'Nexon', variant: 'XZ+ Petrol', year: 2020, km: 41200, fuel: 'Petrol', gear: 'Manual', owner: 1, price: 760000, body: 'SUV', seats: 5, color: 'Flame Red', engine: 1199, power: 118, mileage: 17.4, tag: 'Price drop', features: feat(2, ['5-star GNCAP safety rating']), notes: ['Minor scratch, left door', 'Tyres 65% left'] },
+    { id: 'baleno', brand: 'Maruti Suzuki', model: 'Baleno', variant: 'Alpha', year: 2022, km: 21500, fuel: 'Petrol', gear: 'Manual', owner: 1, price: 745000, body: 'Hatchback', seats: 5, color: 'Nexa Blue', engine: 1197, power: 89, mileage: 22.4, features: feat(2, ['Head-up display', '360° camera']), notes: ['Original paint', 'Tyres 90% left'] },
+    { id: 'city', brand: 'Honda', model: 'City', variant: 'V CVT', year: 2021, km: 36000, fuel: 'Petrol', gear: 'Automatic', owner: 1, price: 1090000, body: 'Sedan', seats: 5, color: 'Platinum White', engine: 1498, power: 119, mileage: 18.4, features: feat(2, ['Paddle shifters']), notes: ['Original paint', 'Tyres 75% left'] },
+    { id: 'brezza', brand: 'Maruti Suzuki', model: 'Vitara Brezza', variant: 'ZXi+ AT', year: 2021, km: 27800, fuel: 'Petrol', gear: 'Automatic', owner: 1, price: 985000, body: 'SUV', seats: 5, color: 'Sizzling Red', engine: 1462, power: 103, mileage: 18.8, features: feat(2, ['Dual-tone roof']), notes: ['Original paint', 'Tyres 80% left'] },
+    { id: 'dzire', brand: 'Maruti Suzuki', model: 'Dzire', variant: 'VXi', year: 2019, km: 54000, fuel: 'Petrol', gear: 'Manual', owner: 2, price: 525000, body: 'Sedan', seats: 5, color: 'Silky Silver', engine: 1197, power: 82, mileage: 21.2, features: feat(1), notes: ['Front bumper repainted', 'Tyres 60% left'] },
+    { id: 'xuv700', brand: 'Mahindra', model: 'XUV700', variant: 'AX7 Diesel AT', year: 2022, km: 29800, fuel: 'Diesel', gear: 'Automatic', owner: 1, price: 1950000, body: 'SUV', seats: 7, color: 'Electric Blue', engine: 2184, power: 182, mileage: 16.6, features: feat(3, ['ADAS level 2', 'Panoramic sunroof', 'Dual 10.25" screens']), notes: ['Original paint', 'Tyres 85% left'] },
+    { id: 'innova', brand: 'Toyota', model: 'Innova Crysta', variant: '2.4 ZX 7-seater', year: 2020, km: 62000, fuel: 'Diesel', gear: 'Manual', owner: 1, price: 1990000, body: 'MUV', seats: 7, color: 'Super White', engine: 2393, power: 148, mileage: 13.7, features: feat(2, ['Captain seats', '7 airbags', 'Ambient lighting']), notes: ['Original paint', 'Tyres 70% left'] },
+    { id: 'fortuner', brand: 'Toyota', model: 'Fortuner', variant: '2.8 4x2 AT', year: 2021, km: 45000, fuel: 'Diesel', gear: 'Automatic', owner: 1, price: 3350000, body: 'SUV', seats: 7, color: 'Attitude Black', engine: 2755, power: 201, mileage: 14.2, tag: 'Premium', features: feat(3, ['Powered tailgate', '7 airbags', 'JBL sound system']), notes: ['Original paint', 'Tyres 75% left'] },
+    { id: 'i20', brand: 'Hyundai', model: 'i20', variant: 'Asta (O) Diesel', year: 2021, km: 28400, fuel: 'Diesel', gear: 'Manual', owner: 1, price: 815000, body: 'Hatchback', seats: 5, color: 'Polar White', engine: 1493, power: 99, mileage: 25.2, features: feat(3, ['Bose sound system']), notes: ['Original paint', 'Tyres 80% left'] },
+    { id: 'ertiga', brand: 'Maruti Suzuki', model: 'Ertiga', variant: 'ZXi', year: 2020, km: 46100, fuel: 'Petrol', gear: 'Manual', owner: 1, price: 860000, body: 'MUV', seats: 7, color: 'Pearl White', engine: 1462, power: 103, mileage: 19.0, features: feat(1, ['Roof-mounted AC vents']), notes: ['Original paint', 'Tyres 65% left'] },
+    { id: 'swift-blue', brand: 'Maruti Suzuki', model: 'Swift', variant: 'VXi AMT', year: 2019, km: 39800, fuel: 'Petrol', gear: 'Automatic', owner: 1, price: 545000, body: 'Hatchback', seats: 5, color: 'Speedy Blue', engine: 1197, power: 82, mileage: 21.2, features: feat(1), notes: ['Original paint', 'Tyres 70% left'] },
+    { id: 'fortuner-white', brand: 'Toyota', model: 'Fortuner', variant: '2.7 4x2 AT Petrol', year: 2022, km: 31000, fuel: 'Petrol', gear: 'Automatic', owner: 1, price: 3550000, body: 'SUV', seats: 7, color: 'Pearl White', engine: 2694, power: 164, mileage: 10.0, tag: 'Premium', features: feat(3, ['Powered tailgate', '7 airbags']), notes: ['Original paint', 'Tyres 85% left'] },
+    { id: 'xuv700-white', brand: 'Mahindra', model: 'XUV700', variant: 'AX5 Petrol', year: 2023, km: 18200, fuel: 'Petrol', gear: 'Manual', owner: 1, price: 1795000, body: 'SUV', seats: 7, color: 'Everest White', engine: 1997, power: 197, mileage: 13.0, tag: 'New arrival', features: feat(2, ['Panoramic sunroof', 'Dual 10.25" screens']), notes: ['Original paint', 'Tyres 90% left'] },
+    { id: 'seltos-red', brand: 'Kia', model: 'Seltos', variant: 'HTK+ 1.5 Petrol', year: 2023, km: 15600, fuel: 'Petrol', gear: 'Manual', owner: 1, price: 1425000, body: 'SUV', seats: 5, color: 'Intense Red', engine: 1497, power: 113, mileage: 17.0, features: feat(2, ['Electric sunroof']), notes: ['Original paint', 'Tyres 90% left'] },
+    { id: 'nexon-blue', brand: 'Tata', model: 'Nexon', variant: 'XM Diesel', year: 2019, km: 58700, fuel: 'Diesel', gear: 'Manual', owner: 2, price: 645000, body: 'SUV', seats: 5, color: 'Moroccan Blue', engine: 1497, power: 108, mileage: 21.5, features: feat(1, ['5-star GNCAP safety rating']), notes: ['Bonnet repainted', 'Tyres 60% left'] },
+    { id: 'creta-white', brand: 'Hyundai', model: 'Creta', variant: '1.6 SX Petrol', year: 2018, km: 61200, fuel: 'Petrol', gear: 'Manual', owner: 2, price: 845000, body: 'SUV', seats: 5, color: 'Polar White', engine: 1591, power: 121, mileage: 15.3, tag: 'Price drop', features: feat(2), notes: ['Minor dent, rear right door', 'Tyres 55% left'] },
+    { id: 'thar-roxx', brand: 'Mahindra', model: 'Thar Roxx', variant: 'MX5 Diesel', year: 2025, km: 8900, fuel: 'Diesel', gear: 'Manual', owner: 1, price: 1890000, body: 'SUV', seats: 5, color: 'Everest White', engine: 2184, power: 150, mileage: 15.2, tag: 'Rare find', features: feat(3, ['Panoramic sunroof', '5-door body']), notes: ['Original paint', 'Tyres 95% left', 'Under manufacturer warranty'] },
+    { id: 'city-red', brand: 'Honda', model: 'City', variant: 'ZX CVT', year: 2022, km: 19800, fuel: 'Petrol', gear: 'Automatic', owner: 1, price: 1345000, body: 'Sedan', seats: 5, color: 'Radiant Red', engine: 1498, power: 119, mileage: 18.4, features: feat(3, ['Honda Sensing ADAS', 'Lane-watch camera']), notes: ['Original paint', 'Tyres 85% left'] },
+    { id: 'hycross', brand: 'Toyota', model: 'Innova Hycross', variant: 'ZX Hybrid', year: 2023, km: 21400, fuel: 'Hybrid', gear: 'Automatic', owner: 1, price: 2850000, body: 'MUV', seats: 7, color: 'Platinum White Pearl', engine: 1987, power: 184, mileage: 23.2, tag: 'Premium', features: feat(3, ['Ottoman captain seats', 'Panoramic sunroof', 'ADAS']), notes: ['Original paint', 'Tyres 90% left', 'Under manufacturer warranty'] },
+    { id: 'dzire-new', brand: 'Maruti Suzuki', model: 'Dzire', variant: 'ZXi', year: 2024, km: 9800, fuel: 'Petrol', gear: 'Manual', owner: 1, price: 785000, body: 'Sedan', seats: 5, color: 'Alluring Grey', engine: 1197, power: 80, mileage: 24.8, tag: 'New arrival', features: feat(2, ['Electric sunroof', '6 airbags']), notes: ['Original paint', 'Tyres 95% left', 'Under manufacturer warranty'] },
+  ];
+  CARS.forEach((c, i) => {
+    c.name = `${c.brand} ${c.model}`;
+    c.premium = c.price >= 1800000;
+    c.reg = ['MP-09', 'MP-09', 'MP-04', 'MP-09', 'MP-13'][i % 5];
+    c.regYear = c.year;
+    c.insurance = c.year >= 2023 ? 'Comprehensive' : (i % 3 ? 'Comprehensive' : 'Third party');
+    c.insuranceTill = `${['Mar', 'Jun', 'Aug', 'Oct', 'Dec', 'Jan'][i % 6]} ${2027 + (i % 2)}`;
+    c.listed = i; // display order = newest listing first
+  });
+
+  const CREDITS = {"swift": {"a": "RL GNZLZ from Chile", "l": "CC BY-SA 2.0", "u": "https://commons.wikimedia.org/wiki/File:Suzuki_Swift_1.2_GLX_2018_(39796731854).jpg"}, "baleno": {"a": "Milind Kwatra", "l": "CC BY 3.0", "u": "https://commons.wikimedia.org/wiki/File:2022_Maruti_Suzuki_Baleno_Alpha_(India)_front_view.jpg"}, "dzire": {"a": "Biswarup Ganguly", "l": "CC BY 3.0", "u": "https://commons.wikimedia.org/wiki/File:Maruti_Suzuki_Dzire_VXi_VVT_-_Subcompact_Car_-_Kolkata_2018-01-17_7574.JPG"}, "city": {"a": "Thitichai R", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Honda_City_SV_2020.jpg"}, "nexon": {"a": "Vauxford", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:2018_Tata_Nexon_XM.jpg"}, "brezza": {"a": "DriveSpark", "l": "CC BY 3.0", "u": "https://commons.wikimedia.org/wiki/File:2022_Maruti_Suzuki_Vitara_Brezza_1.5_ZXi%2B_(India)_front_view.png"}, "creta": {"a": "RL GNZLZ", "l": "CC BY-SA 2.0", "u": "https://commons.wikimedia.org/wiki/File:Hyundai_Creta_1.6_GLS_2019.jpg"}, "seltos": {"a": "Alexander-93", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Kia_Seltos_IMG_9152.jpg"}, "thar": {"a": "DjDavid1998", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Mahindra_Thar_Photoshoot_at_Perupalem_Beach_(West_Godavari_District,_AP,_India)_Djdavid.jpg"}, "xuv700": {"a": "DriveSpark", "l": "CC BY 3.0", "u": "https://commons.wikimedia.org/wiki/File:2021_Mahindra_XUV700_2.2_AX7_(India)_front_view.png"}, "innova": {"a": "Premnath Kudva", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Toyota_Innova_Crysta_2.4_Z_front_right.jpg"}, "fortuner": {"a": "オーバードライブ83", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:2021_Toyota_Fortuner_2.4_VRZ_TRD_Sportivo_4x2_GUN165R_(20211020).jpg"}, "i20": {"a": "The Drivers Hub", "l": "CC BY 3.0", "u": "https://commons.wikimedia.org/wiki/File:2020_Hyundai_i20_1.5_Asta_(O)_Diesel_(India)_front_view.png"}, "ertiga": {"a": "Andra Febrian", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:2019_Suzuki_Ertiga_GX_(Indonesia)_front_view.jpg"}, "swift-blue": {"a": "Vauxford", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:2018_Suzuki_Swift_SZ5_Boosterjet_SHVS_1.0_Front.jpg"}, "fortuner-white": {"a": "Andra Febrian", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:2021_Toyota_Fortuner_SRZ_2.7_4x2_(Indonesia)_front_view_01.jpg"}, "xuv700-white": {"a": "LuvsMG481", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:2023_Mahindra_XUV700_AX7L_front.jpg"}, "seltos-red": {"a": "Ganesh Mohan T", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Kia_Seltos_2024_2.jpg"}, "nexon-blue": {"a": "Keithkberger", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Tata_Nexon_Blue_Dual_Tone.jpg"}, "creta-white": {"a": "RL GNZLZ", "l": "CC BY-SA 2.0", "u": "https://commons.wikimedia.org/wiki/File:Hyundai_Creta_1.6_GLS_2016.jpg"}, "thar-roxx": {"a": "The Drivers Hub", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Mahindra_Thar_ROXX_on_dirt.jpg"}, "city-red": {"a": "Thitichai R", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Honda_City_2020.jpg"}, "hycross": {"a": "Ethan Llamas", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Toyota_Zenix_MAGH10_2.0_Q_HEV_Platinum_White_Pearl_Mica_03.jpg"}, "dzire-new": {"a": "Ethan Llamas", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Suzuki_Dzire_1.2_GL%2B_2024.jpg"}};
+
+  const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');
+  const short = p => p >= 1e7 ? `₹${+(p / 1e7).toFixed(2)} Cr` : `₹${+(p / 1e5).toFixed(2)} L`;
+  const emi = (p, down = 0.1, rate = 0.105, months = 60) => {
+    const P = p * (1 - down), r = rate / 12;
+    return P * r * Math.pow(1 + r, months) / (Math.pow(1 + r, months) - 1);
+  };
+  const ownerLabel = n => ['', '1st owner', '2nd owner', '3rd owner'][n] || n + 'th owner';
+  const img = id => `assets/cars/${id}.webp`;
+
+  // Wishlist (per-viewer convenience only)
+  const WKEY = 'dm-wishlist-v1';
+  const wish = {
+    all() { try { return JSON.parse(localStorage.getItem(WKEY) || '[]'); } catch (e) { return []; } },
+    has(id) { return this.all().includes(id); },
+    toggle(id) {
+      const s = new Set(this.all()); s.has(id) ? s.delete(id) : s.add(id);
+      try { localStorage.setItem(WKEY, JSON.stringify([...s])); } catch (e) { /* storage unavailable */ }
+      return s.has(id);
+    },
+  };
+
+  return { CARS, CREDITS, inr, short, emi, ownerLabel, img, wish, WA: '918821843333', PHONE: '+91 88218 43333' };
+})();

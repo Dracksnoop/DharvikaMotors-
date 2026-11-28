@@ -160,11 +160,36 @@ section[id] { scroll-margin-top: 64px; }
 .loader.is-done { clip-path: inset(0 0 100% 0); }
 .loader__inner { display: grid; justify-items: center; gap: 18px; }
 .loader__logo { width: min(300px, 70vw); height: auto; margin-bottom: 8px; }
-.loader__readout { font-size: clamp(3.5rem, 10vw, 6rem); letter-spacing: -.04em; text-transform: none; line-height: 1; display: flex; align-items: baseline; gap: 10px; }
-.loader__readout small { font-size: .9rem; color: var(--silver); }
-.loader__bar { width: 220px; height: 2px; background: var(--line-d); overflow: hidden; }
-.loader__bar span { display: block; height: 100%; width: 100%; background: var(--red); transform-origin: left; transform: scaleX(0); }
-.loader__caption { color: var(--silver); margin: 0; }
+/* instrument cluster: speedo dial + mechanical odometer */
+.cluster { position: relative; width: min(320px, 78vw); aspect-ratio: 1; }
+.cluster__dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.cluster__face { fill: #0B0B0D; stroke: rgba(245, 245, 245, .08); stroke-width: 1.5; }
+.cluster__track { fill: none; stroke: rgba(245, 245, 245, .08); stroke-width: 3; stroke-linecap: round; }
+.cluster__glow { fill: none; stroke: var(--red); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; filter: drop-shadow(0 0 6px rgba(224, 16, 26, .8)); }
+.cluster__red { fill: none; stroke: rgba(224, 16, 26, .55); stroke-width: 6; }
+.cluster__ticks line { stroke: var(--paper); stroke-width: 2.4; stroke-linecap: round; }
+.cluster__ticks line.m { stroke: rgba(245, 245, 245, .45); stroke-width: 1.4; }
+.cluster__ticks line[data-red] { stroke: var(--red); }
+.cluster__nums text { fill: rgba(245, 245, 245, .8); font-family: var(--f-display); font-size: 13px; font-weight: 500; text-anchor: middle; }
+.cluster__nums text.r { fill: var(--red); }
+.cluster__unit { fill: var(--silver); font-family: var(--f-mono); font-size: 9px; letter-spacing: .2em; text-anchor: middle; text-transform: uppercase; }
+.cluster__needle { fill: var(--red); filter: drop-shadow(0 0 5px rgba(224, 16, 26, .7)); }
+.cluster__hub { fill: #1A1A1E; stroke: rgba(245, 245, 245, .25); stroke-width: 1.5; }
+.cluster__hub-dot { fill: var(--red); }
+
+.odo { position: absolute; left: 50%; top: 73.5%; transform: translateX(-50%); display: flex; align-items: center; gap: 7px; padding: 5px 7px; border-radius: 7px; background: linear-gradient(180deg, #2C2C31, #101012); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 0 0 1px rgba(0, 0, 0, .9), 0 10px 24px -10px #000; }
+.odo__k { color: var(--silver); font-size: .5rem; letter-spacing: .14em; }
+.odo__win { display: flex; gap: 2px; padding: 3px; border-radius: 4px; background: #050505; box-shadow: inset 0 2px 4px rgba(0, 0, 0, .9); }
+.odo__d { position: relative; width: .7em; height: 1.3em; overflow: hidden; border-radius: 2px; background: #121214; color: #F2F2F2; font-family: var(--f-display); font-size: 1.45rem; font-weight: 600; line-height: 1.3em; text-align: center; }
+.odo__d i { display: flex; flex-direction: column; font-style: normal; will-change: transform; }
+.odo__d b { display: block; height: 1.3em; font-weight: inherit; }
+.odo__d::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(0, 0, 0, .85) 0%, rgba(0, 0, 0, 0) 32%, rgba(255, 255, 255, .06) 50%, rgba(0, 0, 0, 0) 68%, rgba(0, 0, 0, .85) 100%); }
+.odo__d--tenth { margin-left: 3px; background: #EDEDE8; color: var(--red); }
+.odo__d--tenth::after { background: linear-gradient(180deg, rgba(0, 0, 0, .55) 0%, rgba(0, 0, 0, 0) 32%, rgba(0, 0, 0, 0) 68%, rgba(0, 0, 0, .55) 100%); }
+.odo__d.is-fast i { filter: blur(1.2px); }
+
+.loader__caption { display: flex; gap: 12px; align-items: baseline; color: var(--silver); margin: 6px 0 0; }
+.loader__caption b { color: var(--paper); font-weight: 500; min-width: 4ch; }
 html:not(.js) .loader { display: none; }
 
 /* ---------- Progress ---------- */
@@ -926,4 +951,197 @@ path.bp--dim[stroke-dasharray] { stroke-dasharray: .006 .01; stroke-dashoffset: 
 @media (max-width: 760px) { .branch--main address br { display: none; } }
 @media (max-width: 980px) {
   .branch--main { grid-template-columns: 1fr; gap: 18px; }
+}
+
+/* =====================================================================
+   Phone polish: one compact size layer for screens up to 760px.
+   Kept last so it wins over the desktop rules above.
+   ===================================================================== */
+@media (max-width: 760px) {
+  html { font-size: 15px; }
+  body { font-size: 15px; line-height: 1.5; }
+
+  /* rhythm + type scale */
+  .section { padding: 52px 0; }
+  .inspect { padding: 52px 0; }
+  .showrooms { padding: 56px 0 44px; }
+  .sec-head { gap: 14px; margin-bottom: 22px; }
+  .eyebrow { margin-bottom: 12px; }
+  .mono { font-size: .66rem; letter-spacing: .12em; }
+  .h2 { font-size: 1.6rem; line-height: 1.1; }
+  .display { font-size: 1.95rem; }
+  .sec-head__side p, .value__lede, .sell__lede, .inspect__lede, .showrooms__lede, .faq__help, .how__note { font-size: .9rem; line-height: 1.55; }
+  .btn { height: 44px; padding: 0 18px; font-size: .84rem; }
+  .btn--sm { height: 38px; padding: 0 14px; font-size: .8rem; }
+  .btn svg { width: 15px; height: 15px; }
+  .circle-btn { width: 40px; height: 40px; }
+
+  /* nav + hero */
+  .nav__inner, .nav.is-scrolled .nav__inner { height: 62px; }
+  .brand__logo { height: 30px; }
+  .burger { width: 40px; height: 40px; }
+  .burger span { left: 12px; right: 12px; }
+  .burger span:first-child { top: 16px; }
+  .burger span:last-child { top: 23px; }
+  .hero__inner { padding-top: clamp(88px, 13svh, 120px); }
+  .hero__eyebrow { font-size: .56rem; margin-bottom: 14px; }
+  .hero__title { font-size: 1.75rem; }
+  .hero__ctas { margin-top: 18px; gap: 10px; }
+  .hero .btn { height: 42px; padding: 0 16px; font-size: .8rem; }
+
+  /* marquee + brands */
+  .marquee { padding: 14px 0; }
+  .marquee span { font-size: 1rem; padding: 0 16px; }
+  .marquee i { font-size: .8rem; }
+  .brands { padding: 18px 0; }
+  .brands__inner { gap: 10px; }
+  .brand-chip { padding: 7px 12px; font-size: .82rem; }
+
+  /* inventory */
+  .filterbar .filters button { padding: 7px 11px; font-size: .78rem; }
+  .budget > span { font-size: .52rem; margin-right: 4px; }
+  .budget button { padding: 6px 9px; font-size: .76rem; }
+  .inv-meta { margin-bottom: 12px; font-size: .56rem; }
+  .cars { grid-auto-columns: 74%; gap: 10px; }
+  .car__body { padding: 12px 13px 13px; }
+  .car__check { font-size: .6rem; padding: 4px 7px; }
+  .car__name { font-size: .98rem; }
+  .car__name span { font-size: .76rem; }
+  .car__specs { font-size: .72rem; margin-top: 6px; }
+  .car__specs li + li::before { margin: 0 5px; }
+  .car__foot { padding-top: 11px; }
+  .car__specs + .car__foot { margin-top: 11px; }
+  .price { font-size: 1.12rem; }
+  .car__emi { font-size: .64rem; }
+  .car__cta { font-size: .74rem; }
+
+  /* how it works */
+  .toggle { margin: 20px 0 14px; }
+  .toggle button { padding: 9px 10px; font-size: .86rem; }
+  .step { grid-template-columns: 40px 1fr; gap: 6px 12px; padding: 18px 0; }
+  .step__n { font-size: 1.7rem; }
+  .step h3 { font-size: 1rem; margin-bottom: 4px; }
+  .step p { font-size: .86rem; line-height: 1.5; }
+  .step__t { font-size: .56rem; }
+
+  /* inspection */
+  .inspect__head { gap: 14px; }
+  .inspect__stage { margin-top: 24px; }
+  .tip { width: 210px; padding: 12px 14px; }
+  .tip p { font-size: .76rem; }
+  .cats { margin-top: 24px; }
+  .cat, .cat + .cat { padding-top: 14px; padding-bottom: 12px; }
+  .cat__n { font-size: 1.35rem; }
+  .cat__t { font-size: .76rem; margin: 5px 0 9px; min-height: 0; }
+
+  /* valuation */
+  .value__grid { gap: 28px; }
+  .value__lede { margin: 14px 0 22px; }
+  .value__card { padding: 22px 18px; }
+  .gauge { max-width: 230px; }
+  .gauge__read b { font-size: 1.1rem; }
+  .value__amt { font-size: 1.4rem; }
+  .value__note { font-size: .8rem; margin: 10px auto 18px; }
+  .value__perks { padding-top: 14px; margin-top: 16px; font-size: .56rem; flex-direction: column; gap: 6px; }
+  .range__scale { font-size: .52rem; }
+  .seg button { padding: 9px 6px; font-size: .84rem; }
+
+  /* sell form */
+  .sell__grid { gap: 28px; }
+  .sell__lede { margin: 14px 0 20px; }
+  .sell__perks li { padding: 11px 0; }
+  .sell__perks b { font-size: .92rem; }
+  .sell__perks span { font-size: .82rem; }
+  .sell__card { padding: 18px 16px; border-radius: 12px; }
+  .sf__steps { margin-bottom: 18px; padding-bottom: 14px; }
+  .sf__steps i { width: 22px; height: 22px; }
+  .in { gap: 5px; }
+  .in__k { font-size: .76rem; }
+  .in > input, .in > select, .tel, .money, .plate--lg { height: 44px; border-radius: 10px; font-size: .9rem; }
+  .chips span, .chips--dark span { height: 36px; padding: 0 12px; font-size: .8rem; }
+  .sf__nav { margin-top: 20px; padding-top: 16px; }
+
+  /* finance */
+  .emi__inputs { padding: 20px 16px; gap: 18px; }
+  .emi__out { padding: 22px 16px; gap: 14px; }
+  .donut { width: 160px; }
+  .donut__c b { font-size: 1.3rem; }
+  .emi__dl div { padding: 9px 0; }
+  .emi__dl dd { font-size: .9rem; }
+  .services {
+    display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 58%;
+    gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin: 12px calc(-1 * var(--gutter)) 0; padding: 0 var(--gutter) 6px; scroll-padding: 0 var(--gutter);
+  }
+  .services::-webkit-scrollbar { display: none; }
+  .svc { padding: 16px 14px; scroll-snap-align: start; border-radius: 10px; }
+  .svc svg { width: 24px; height: 24px; margin-bottom: 10px; }
+  .svc h3 { font-size: .92rem; }
+  .svc p { font-size: .78rem; }
+
+  /* numbers */
+  .num, .num + .num { padding-top: 20px; padding-bottom: 20px; }
+  .num b { font-size: 1.65rem; }
+  .num span { font-size: .8rem; margin-top: 6px; }
+
+  /* stories: shorter photo, smaller quote */
+  .stories__grid { gap: 24px; }
+  .stories__media { aspect-ratio: 16 / 10; border-radius: 12px; }
+  .stories__chip { left: 12px; bottom: 12px; padding: 7px 10px; }
+  .quotes { min-height: 230px; }
+  .quote blockquote { font-size: 1.2rem; line-height: 1.3; margin-bottom: 18px; }
+  .quote figcaption b { font-size: .95rem; }
+  .quotes__ctrl { margin-top: 20px; }
+
+  /* faq */
+  .faq__grid { gap: 22px; }
+  .acc__item summary { padding: 15px 0; font-size: .9rem; gap: 14px; }
+  .acc__item summary i { width: 28px; height: 28px; }
+  .acc__body p { font-size: .86rem; padding-bottom: 16px; }
+
+  /* visit */
+  .visit__grid { gap: 28px; margin-bottom: 28px; }
+  .visit__grid .showrooms__lede { margin: 14px 0 20px; }
+  .contact-list li { grid-template-columns: 78px 1fr; gap: 10px; padding: 11px 0; font-size: .74rem; letter-spacing: .04em; }
+  .contact-list span { font-size: .54rem; letter-spacing: .12em; }
+  .td { padding: 18px 16px; border-radius: 12px; }
+  .td__body { gap: 12px; }
+  .td h3 { font-size: 1.2rem; }
+  .td__sub { font-size: .8rem; }
+  .branch--main { padding: 18px 16px; gap: 14px; }
+  .branch--main h3 { font-size: 1.15rem; }
+  .branch--main address, .branch__meta { font-size: .84rem; }
+
+  /* footer + newsletter (button no longer clipped) */
+  .footer { padding: 48px 0 22px; }
+  .footer__top { gap: 32px; padding-bottom: 32px; }
+  .footer__news h3 { font-size: 1.2rem; margin-bottom: 16px; max-width: none; }
+  .news { padding: 5px; gap: 8px; }
+  .news input { padding: 0 10px; font-size: .88rem; height: 40px; }
+  .news .btn { height: 40px; padding: 0 14px; margin-right: 6px; flex-shrink: 0; }
+  .footer__cols { gap: 22px 16px; }
+  .footer__cols h4 { margin-bottom: 10px; }
+  .footer__cols a { padding: 4px 0; font-size: .88rem; }
+  .footer__brand { margin: 30px 0 22px; }
+  .footer__brand img { width: 230px; }
+  .footer__bottom { font-size: .54rem; }
+  .credits { font-size: .68rem; }
+  .wa { height: 46px; padding: 0 12px; right: 12px; bottom: 12px; }
+  .wa svg { width: 21px; height: 21px; }
+}
+@media (max-width: 760px) {
+  .vf { gap: 18px; }
+  .vf__row { gap: 8px; }
+  .vf__k output { font-size: 1rem; }
+  .select select { height: 44px; padding-top: 0; padding-bottom: 0; font-size: .92rem; border-radius: 10px; }
+  .quotes { min-height: 0; }
+  .footer__bottom { padding-right: 58px; }
+}
+/* very narrow phones (≤ 360px) */
+@media (max-width: 360px) {
+  html, body { font-size: 14px; }
+  .hero__title { font-size: 1.6rem; }
+  .cars { grid-auto-columns: 82%; }
+  .contact-list li { grid-template-columns: 1fr; gap: 2px; }
+  .sf__steps > span:not(.sf__bar) { font-size: .5rem; }
 }
