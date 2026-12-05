@@ -367,3 +367,6 @@
 @media (prefers-reduced-motion: reduce) {
   .wz__step, .wz__step > *, .sh__glow, .journey *, .road__car { animation: none !important; }
 }
+
+.consent a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+.consent a:hover { color: var(--red); }

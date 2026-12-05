@@ -458,3 +458,7 @@
 @media (prefers-reduced-motion: reduce) {
   .pc, .gal__main img, .fchip, .empty svg { animation: none !important; }
 }
+
+/* small print under the test-drive booking button */
+.tdm__legal { grid-column: 1 / -1; margin: -4px 0 0; color: var(--muted); font-size: .76rem; text-align: center; line-height: 1.45; }
+.tdm__legal a { color: var(--ink-2); text-decoration: underline; text-underline-offset: 2px; }
