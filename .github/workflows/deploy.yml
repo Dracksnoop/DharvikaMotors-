@@ -19,10 +19,25 @@ jobs:
       - name: Get the latest files
         uses: actions/checkout@v4
 
+      # hPanel often shows the host as "ftp://1.2.3.4" or with a port; keep only the bare host.
+      - name: Tidy the FTP host name
+        id: host
+        env:
+          RAW: ${{ secrets.FTP_SERVER }}
+        run: |
+          h="$(printf '%s' "$RAW" | tr -d '[:space:]')"
+          case "$h" in *://*) scheme=yes ;; *) scheme=no ;; esac
+          h="${h#*://}"; h="${h%%/*}"; h="${h%%:*}"
+          echo "::add-mask::$h"
+          echo "FTP_SERVER secret: ${#RAW} chars, had a scheme prefix: $scheme, cleaned host: ${#h} chars"
+          if [ -z "$h" ]; then echo "::error::FTP_SERVER secret is empty"; exit 1; fi
+          if ! getent hosts "$h" > /dev/null; then echo "::error::FTP host does not resolve — check the FTP_SERVER secret"; exit 1; fi
+          echo "host=$h" >> "$GITHUB_OUTPUT"
+
       - name: Upload changed files to Hostinger
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          server: ${{ secrets.FTP_SERVER }}
+          server: ${{ steps.host.outputs.host }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps        # encrypted FTP; change to `ftp` only if Hostinger refuses FTPS
