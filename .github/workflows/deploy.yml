@@ -31,7 +31,10 @@ jobs:
           echo "::add-mask::$h"
           echo "FTP_SERVER secret: ${#RAW} chars, had a scheme prefix: $scheme, cleaned host: ${#h} chars"
           if [ -z "$h" ]; then echo "::error::FTP_SERVER secret is empty"; exit 1; fi
-          if ! getent hosts "$h" > /dev/null; then echo "::error::FTP host does not resolve — check the FTP_SERVER secret"; exit 1; fi
+          # an IP address is fine as-is; a name must resolve
+          if ! printf '%s' "$h" | grep -Eq '^[0-9]+(\.[0-9]+){3}$' && ! getent hosts "$h" > /dev/null; then
+            echo "::error::FTP host does not resolve — check the FTP_SERVER secret"; exit 1
+          fi
           echo "host=$h" >> "$GITHUB_OUTPUT"
 
       - name: Upload changed files to Hostinger
