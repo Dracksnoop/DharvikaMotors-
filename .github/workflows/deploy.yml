@@ -19,6 +19,14 @@ jobs:
       - name: Get the latest files
         uses: actions/checkout@v4
 
+      # Pages link CSS/JS as "file.css?v=__V__". Swap in this commit's id so every
+      # release gets new URLs and browsers can't keep serving last week's styles.
+      - name: Stamp asset versions
+        run: |
+          v="${GITHUB_SHA::8}"
+          sed -i "s/?v=__V__/?v=$v/g" *.html
+          echo "Stamped CSS/JS links with v=$v"; grep -c "?v=$v" *.html
+
       # hPanel often shows the host as "ftp://1.2.3.4" or with a port; keep only the bare host.
       - name: Tidy the FTP host name
         id: host
