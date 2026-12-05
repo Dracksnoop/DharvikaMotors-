@@ -1,0 +1,36 @@
+# Deploys the site to Hostinger over FTP whenever `main` changes.
+# Needs three repository secrets: FTP_SERVER, FTP_USERNAME, FTP_PASSWORD
+# (GitHub → Settings → Secrets and variables → Actions).
+name: Deploy to Hostinger
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # lets you re-run a deploy by hand from the Actions tab
+
+concurrency:
+  group: hostinger-deploy
+  cancel-in-progress: false # never cut an upload off half-way
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the latest files
+        uses: actions/checkout@v4
+
+      - name: Upload changed files to Hostinger
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps        # encrypted FTP; change to `ftp` only if Hostinger refuses FTPS
+          port: 21
+          server-dir: ./        # the FTP account opens directly in public_html
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            **/.DS_Store
+            README.md
