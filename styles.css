@@ -423,7 +423,8 @@ body.has-tray .wa, body.has-mbar .wa { bottom: 92px; }
 /* Hero */
 .hero { padding: 20px 0 0; background: linear-gradient(var(--bg), var(--bg)) bottom / 100% 120px no-repeat; }
 .hero__banner { position: relative; min-height: 480px; border-radius: var(--r-xl); overflow: hidden; background: #071A36; color: var(--white); isolation: isolate; }
-.hero__banner picture { position: absolute; top: 0; right: 0; bottom: 0; left: 30%; z-index: -2; }
+/* the photo stops where the search card begins (it overlaps the banner by 84px), so no car is hidden */
+.hero__banner picture { position: absolute; top: 0; right: 0; bottom: 84px; left: 30%; z-index: -2; -webkit-mask-image: linear-gradient(180deg, #000 88%, transparent); mask-image: linear-gradient(180deg, #000 88%, transparent); }
 .hero__banner picture img { width: 100%; height: 100%; object-fit: cover; object-position: 40% 82%; }
 .hero__banner::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #071A36 30%, rgba(7, 26, 54, .78) 40%, rgba(7, 26, 54, 0) 56%); }
 .hero__copy { max-width: 540px; padding: clamp(28px, 4vw, 52px); padding-bottom: 116px; }
@@ -501,15 +502,22 @@ body.has-tray .wa, body.has-mbar .wa { bottom: 92px; }
 .promo { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; min-height: 250px; padding: 24px; border-radius: var(--r-lg); overflow: hidden; isolation: isolate; }
 .promo h3 { font-size: 1.3rem; font-weight: 800; line-height: 1.2; max-width: 15ch; }
 .promo p { margin-top: 6px; font-size: .88rem; max-width: 24ch; opacity: .85; }
-.promo img { position: absolute; right: -3%; bottom: 14px; z-index: -1; width: 56%; height: auto; filter: drop-shadow(0 14px 12px rgba(0, 0, 0, .28)); transition: transform .35s var(--ease); }
-.promo::after { content: ""; position: absolute; z-index: -2; right: 2%; bottom: 6px; width: 50%; height: 26px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, .28), transparent); }
-.promo--light::after { background: radial-gradient(closest-side, rgba(120, 80, 0, .2), transparent); }
-.promo:hover img { transform: translateX(-6px); }
+/* the lower ~30% of each image is the floor reflection: let half of it run off the card */
+.promo img { position: absolute; right: -4%; bottom: 0; z-index: -1; width: 58%; height: auto; transform: translateY(15%); transition: transform .5s var(--ease); }
+.promo:hover img { transform: translate(-8px, 15%); }
+/* studio light: a spotlight behind the car and a darker floor it stands on */
+.promo::before { content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none; }
+.promo::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 36%; z-index: -2; pointer-events: none; }
+.promo--red::before { background: radial-gradient(ellipse 46% 60% at 76% 58%, rgba(255, 214, 200, .34), transparent 70%); }
+.promo--red::after { background: linear-gradient(180deg, transparent, rgba(60, 0, 4, .32)); }
+.promo--dark::before { background: radial-gradient(ellipse 50% 62% at 74% 56%, rgba(96, 140, 255, .3), transparent 70%), radial-gradient(ellipse 30% 40% at 0% 0%, rgba(225, 27, 34, .25), transparent 70%); }
+.promo--dark::after { background: linear-gradient(180deg, transparent, rgba(0, 0, 0, .45)); }
+.promo--light::before { background: radial-gradient(ellipse 50% 62% at 74% 56%, rgba(255, 255, 255, .95), transparent 70%); }
+.promo--light::after { background: linear-gradient(180deg, transparent, rgba(150, 100, 20, .1)); }
 .promo .btn { align-self: flex-start; }
 .promo:first-child h3 { max-width: 18ch; }
 .promo:first-child p { max-width: 30ch; }
-.promo:first-child img { width: 42%; }
-.promo:first-child::after { width: 38%; }
+.promo:first-child img { width: 44%; }
 .promo { transition: transform .25s var(--ease), box-shadow .25s; }
 .promo:hover { transform: translateY(-3px); box-shadow: var(--sh-3); }
 .promo--red { background: linear-gradient(135deg, #E11B22, #A80E14); color: var(--white); }
@@ -699,7 +707,20 @@ body.has-tray .wa, body.has-mbar .wa { bottom: 92px; }
   .ftr__brand { grid-column: 1 / -1; }
 }
 
+/* Small laptops: narrower text column, photo starts further right so no car sits under the text */
+@media (min-width: 961px) and (max-width: 1180px) {
+  .hero__copy { max-width: 44%; }
+  .hero__banner picture { left: 38%; }
+  .hero__banner picture img { object-position: 46% 82%; }
+  .hero__banner::before { background: linear-gradient(90deg, #071A36 38%, rgba(7, 26, 54, .7) 44%, rgba(7, 26, 54, 0) 56%); }
+}
+
 @media (max-width: 960px) {
+  /* Tablets: text on top, the full-width photo below it (ending above the search card), never behind the buttons */
+  .hero__banner { min-height: 0; background: #031530; }
+  .hero__banner picture { top: auto; left: 0; aspect-ratio: 1672 / 941; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 30%, #000 90%, transparent); mask-image: linear-gradient(180deg, transparent 0, #000 30%, #000 90%, transparent); }
+  .hero__banner::before { background: linear-gradient(180deg, rgba(3, 21, 48, .5) 0%, rgba(3, 21, 48, 0) 40%); }
+  .hero__copy { max-width: none; padding-bottom: calc(25% + 108px); }
   :root { --hdr-h: 112px; }
   .topbar__usp { display: none; }
   .burger { display: grid; }
@@ -742,11 +763,13 @@ body.has-tray .wa, body.has-mbar .wa { bottom: 92px; }
   .sh { flex-direction: column; align-items: flex-start; gap: 8px; }
   .hero { padding-top: 12px; background-size: 100% 80px; }
   .hero .container { padding: 0 12px; }
-  .hero__banner { min-height: 520px; border-radius: 18px; }
-  .hero__banner picture { left: 0; }
+  /* Phones: the photo keeps its own shape and sits at the bottom of the banner; the text
+     reserves room above the cars in proportion to the width, so the two never overlap. */
+  .hero__banner { min-height: 0; border-radius: 18px; background: #011131; }
+  .hero__banner picture { top: auto; left: 0; right: 0; bottom: 0; aspect-ratio: 1086 / 1448; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 30%); mask-image: linear-gradient(180deg, transparent 0, #000 30%); }
   .hero__banner picture img { object-position: 50% 100%; }
-  .hero__banner::before { background: linear-gradient(180deg, rgba(8, 12, 26, .9) 0%, rgba(8, 12, 26, .55) 45%, rgba(8, 12, 26, 0) 70%); }
-  .hero__copy { padding: 22px 20px 150px; }
+  .hero__banner::before { background: linear-gradient(180deg, rgba(1, 17, 49, .55) 0%, rgba(1, 17, 49, 0) 40%); }
+  .hero__copy { padding: 22px 20px calc(54% + 24px); }
   .hero__sub { font-size: .95rem; }
   .finder { margin: -70px 6px 0; }
   .finder__tabs { padding: 0 8px; }
@@ -786,8 +809,8 @@ body.has-tray .wa, body.has-mbar .wa { bottom: 92px; }
   .tile__go { display: none; }
   .promos { grid-template-columns: 1fr; }
   .promo { min-height: 200px; }
-  .promo img, .promo:first-child img { width: 50%; bottom: 10px; }
-  .promo::after, .promo:first-child::after { width: 44%; }
+  .promo img, .promo:first-child img { width: 46%; right: -3%; }
+  .promo h3, .promo p, .promo:first-child h3, .promo:first-child p { max-width: 60%; }
   .how__top { flex-direction: column; align-items: stretch; }
   .how__top .seg { width: 100%; }
   .steps { grid-template-columns: 1fr; gap: 10px; }
