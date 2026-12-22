@@ -1,17 +1,13 @@
-/* Legal pages: menu, contents scrollspy, print */
+/* Legal pages: contents scrollspy, print (menu lives in shop-common.js) */
 (() => {
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-
-  const burger = $('#burger');
-  burger.addEventListener('click', () => { const o = document.body.classList.toggle('menu-open'); burger.setAttribute('aria-expanded', o); });
-  $$('#menu a').forEach(a => a.addEventListener('click', () => { document.body.classList.remove('menu-open'); burger.setAttribute('aria-expanded', false); }));
 
   const toc = $('#toc'), links = $$('#toc ol a'), now = $('#tocNow');
   const sections = links.map(a => $(a.getAttribute('href')));
   const spy = () => {
     let i = 0;
-    sections.forEach((s, k) => { if (s && s.getBoundingClientRect().top < 140) i = k; });
+    sections.forEach((s, k) => { if (s && s.getBoundingClientRect().top < 200) i = k; });
     links.forEach((a, k) => a.classList.toggle('is-on', k === i));
     if (now) now.textContent = links[i].textContent;
   };

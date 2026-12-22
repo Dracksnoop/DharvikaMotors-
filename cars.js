@@ -1,8 +1,8 @@
 /* Dharvika Motors — Buy a car (listing) */
 (() => {
-  const { $, $$, esc, card, reduced, openModal, onWish } = window.SHOP;
-  const { CARS, short, img, wish, ownerLabel } = window.DM;
-  const P_MIN = 300000, P_MAX = 4000000, Y_MIN = 2017, KM_MAX = 70000, PAGE = 12;
+  const { $, $$, esc, card, reduced, openModal, onWish, closeSearch } = window.SHOP;
+  const { CARS, lakh, mileageUnit, img, wish, ownerLabel, parseQuery } = window.DM;
+  const P_MIN = 200000, P_MAX = 4000000, Y_MIN = 2017, KM_MAX = 70000, PAGE = 12;
 
   const state = { q: '', body: new Set(), premium: false, brand: new Set(), fuel: new Set(), gear: new Set(), owner: new Set(), seats: new Set(), min: P_MIN, max: P_MAX, year: Y_MIN, km: KM_MAX, sort: 'rec', saved: false };
   let shown = PAGE, view = 'grid';
@@ -29,7 +29,8 @@
   if (params.get('year')) state.year = +params.get('year') || Y_MIN;
   if (params.get('km')) state.km = +params.get('km') || KM_MAX;
   if (params.get('sort')) state.sort = params.get('sort');
-  const budgetMap = { u5: [0, 500000], '5-10': [500000, 1000000], '10-15': [1000000, 1500000], '15-20': [1500000, 2000000], '20+': [2000000, P_MAX] };
+  if (params.get('saved')) state.saved = true;
+  const budgetMap = { u4: [0, 400000], '4-6': [400000, 600000], '6-8': [600000, 800000], '8-12': [800000, 1200000], '12-20': [1200000, 2000000], '20+': [2000000, P_MAX] };
   if (budgetMap[params.get('budget')]) [state.min, state.max] = budgetMap[params.get('budget')].map((v, i) => i ? v : Math.max(P_MIN, v));
 
   const writeURL = () => {
@@ -42,14 +43,24 @@
     if (state.year > Y_MIN) p.set('year', state.year);
     if (state.km < KM_MAX) p.set('km', state.km);
     if (state.sort !== 'rec') p.set('sort', state.sort);
+    if (state.saved) p.set('saved', 1);
     const qs = p.toString();
     history.replaceState(null, '', qs ? `?${qs}` : location.pathname);
   };
 
   /* ---------- Matching ---------- */
   const words = s => s.toLowerCase().split(/\s+/).filter(Boolean);
+  let pq = { q: null };
+  const parsed = () => (pq.q === state.q ? pq : (pq = { q: state.q, ...parseQuery(state.q) }));
   function match(c, skip) {
-    if (state.q) { const hay = `${c.brand} ${c.model} ${c.variant} ${c.fuel} ${c.gear} ${c.body} ${c.color} ${c.year}`.toLowerCase(); if (!words(state.q).every(w => hay.includes(w))) return false; }
+    if (state.q) {
+      const { text, min, max } = parsed();
+      if (c.price < min || c.price > max) return false;
+      if (text) {
+        const hay = `${c.brand} ${c.model} ${c.variant} ${c.fuel} ${c.gear} ${c.body} ${c.color} ${c.year} ${c.seats} seater ${ownerLabel(c.owner)}`.toLowerCase(), tight = hay.replace(/\s+/g, '');
+        if (!words(text).every(w => hay.includes(w) || tight.includes(w)) && !tight.includes(text.replace(/\s+/g, ''))) return false;
+      }
+    }
     for (const k of Object.keys(FACETS)) if (k !== skip && state[k].size && !state[k].has(FACETS[k].get(c))) return false;
     if (state.premium && !c.premium) return false;
     if (c.price < (state.min <= P_MIN ? 0 : state.min)) return false;
@@ -77,7 +88,7 @@
   });
 
   /* ---------- Controls ---------- */
-  const pMin = $('#pMin'), pMax = $('#pMax'), yearMin = $('#yearMin'), kmMax = $('#kmMax'), q = $('#q'), sortSel = $('#sort');
+  const pMin = $('#pMin'), pMax = $('#pMax'), yearMin = $('#yearMin'), kmMax = $('#kmMax'), q = $('#hq'), sortSel = $('#sort');
   const fmtL = v => `₹${+(v / 1e5).toFixed(v % 1e5 ? 2 : 0)} L`;
   const paintDual = () => {
     const a = (+pMin.value - P_MIN) / (P_MAX - P_MIN) * 100, b = (+pMax.value - P_MIN) / (P_MAX - P_MIN) * 100;
@@ -101,7 +112,9 @@
   kmMax.addEventListener('input', () => { state.km = +kmMax.value; update(); });
   let qTimer;
   q.addEventListener('input', () => { clearTimeout(qTimer); qTimer = setTimeout(() => { state.q = q.value.trim(); update(); }, 160); });
-  addEventListener('keydown', e => { if (e.key === '/' && !/input|textarea|select/i.test(document.activeElement.tagName)) { e.preventDefault(); q.focus(); } });
+  // On this page the header search filters live instead of navigating
+  const hs = $('#hsearch'); hs.dataset.live = '1';
+  hs.addEventListener('submit', e => { e.preventDefault(); clearTimeout(qTimer); state.q = q.value.trim(); closeSearch(); update(); scrollTo({ top: $('.results').getBoundingClientRect().top + scrollY - 140, behavior: reduced ? 'auto' : 'smooth' }); });
   sortSel.addEventListener('change', () => { state.sort = sortSel.value; update(); });
   $$('#catsRow button').forEach(b => b.addEventListener('click', () => {
     const v = b.dataset.body;
@@ -214,12 +227,12 @@
     const cars = [...cmp].map(id => CARS.find(c => c.id === id));
     const best = (key, dir) => { const vals = cars.map(c => c[key]); const b = dir > 0 ? Math.max(...vals) : Math.min(...vals); return c => (c[key] === b && cars.length > 1 ? ' class="is-best"' : ''); };
     const rows = [
-      ['Price', c => short(c.price), best('price', -1)], ['Model year', c => c.year, best('year', 1)], ['Kilometres', c => c.km.toLocaleString('en-IN') + ' km', best('km', -1)],
+      ['Price', c => lakh(c.price), best('price', -1)], ['Model year', c => c.year, best('year', 1)], ['Kilometres', c => c.km.toLocaleString('en-IN') + ' km', best('km', -1)],
       ['Fuel', c => c.fuel], ['Transmission', c => c.gear], ['Owners', c => ownerLabel(c.owner)], ['Body type', c => c.body], ['Seats', c => c.seats],
-      ['Engine', c => c.engine + ' cc'], ['Power', c => c.power + ' bhp', best('power', 1)], ['Mileage', c => c.mileage + ' km/l', best('mileage', 1)], ['Insurance', c => c.insurance],
+      ['Engine', c => c.engine + ' cc'], ['Power', c => c.power + ' bhp', best('power', 1)], ['Mileage', c => `${c.mileage} ${mileageUnit(c)}`, best('mileage', 1)], ['Insurance', c => c.insurance],
       ['Top features', c => c.features.slice(-3).join(', ')],
     ];
-    $('#cmpBody').innerHTML = `<table><thead><tr><th></th>${cars.map(c => `<td><img src="${img(c.id)}" alt="" /><b>${esc(c.name)}</b><span>${esc(c.variant)} · ${c.year}</span><br /><a class="btn btn--dark btn--sm" href="car.html?id=${c.id}"><span>View car</span></a></td>`).join('')}</tr></thead><tbody>${rows.map(([k, f, hl]) => `<tr><th>${k}</th>${cars.map(c => `<td${hl ? hl(c) : ''}>${esc(f(c))}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+    $('#cmpBody').innerHTML = `<table><thead><tr><th></th>${cars.map(c => `<td><img src="${img(c.id)}" alt="" /><b>${esc(c.name)}</b><span>${esc(c.variant)} · ${c.year}</span><a class="btn btn--dark btn--sm" href="car.html?id=${c.id}"><span>View car</span></a></td>`).join('')}</tr></thead><tbody>${rows.map(([k, f, hl]) => `<tr><th>${k}</th>${cars.map(c => `<td${hl ? hl(c) : ''}>${esc(f(c))}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
     openModal($('#cmp'));
   });
 

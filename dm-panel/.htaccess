@@ -1,0 +1,9 @@
+# Admin panel: keep it out of search engines, and never serve the helper files directly.
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow"
+</IfModule>
+Options -Indexes
+<FilesMatch "^(_auth|config)\.php$">
+  Require all denied
+  Deny from all
+</FilesMatch>

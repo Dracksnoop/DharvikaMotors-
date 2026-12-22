@@ -1,59 +1,115 @@
 /* Dharvika Motors — single car page (car.html?id=…) */
 (() => {
-  const { $, $$, esc, card, reduced, openModal } = window.SHOP;
-  const { CARS, CREDITS, inr, short, emi, ownerLabel, img, wish, WA } = window.DM;
+  const { $, $$, esc, card, carTitle, reduced, openModal, toast } = window.SHOP;
+  const { CARS, CREDITS, inr, short, lakh, emi, mileageUnit, ownerLabel, img, photos, wish, WA } = window.DM;
   const id = new URLSearchParams(location.search).get('id');
   const c = CARS.find(x => x.id === id);
 
   if (!c) {
-    $('.cd-top .container').innerHTML = `<div class="empty" style="margin:40px 0"><h2>We couldn't find that car.</h2><p>It may have been sold. Here's everything else we have in stock.</p><div class="empty__ctas"><a class="btn btn--dark" href="cars.html"><span>See all cars</span></a></div></div>`;
+    $('.cd-top .container').innerHTML = `<div class="empty" style="margin:40px 0"><h2>We couldn't find that car.</h2><p>It may have been sold. Here's everything else we have in stock.</p><div class="empty__ctas"><a class="btn btn--red" href="cars.html">See all cars</a></div></div>`;
     $$('.tabs, main > .container, .mbar').forEach(el => el.remove());
     return;
   }
 
   const title = `${c.year} ${c.name}`;
-  document.title = `${title} ${c.variant} — ${short(c.price)} | Dharvika Motors, Indore`;
+  document.title = `Used ${title} ${c.variant} — ${lakh(c.price)} | Dharvika Motors, Indore`;
   const check = '<svg viewBox="0 0 12 12"><path d="M2 6.5l2.5 2.5L10 3.5"/></svg>';
 
+  /* ---------- Search engines: this car's own address, description and listing data ---------- */
+  (() => {
+    const canon = document.querySelector('link[rel=canonical]');
+    const site = canon ? new URL(canon.href).origin : location.origin;
+    const url = `${site}/car.html?id=${encodeURIComponent(c.id)}`;
+    const abs = p => new URL(p, site + '/').href;
+    const desc = `Certified used ${title} ${c.variant}, ${c.km.toLocaleString('en-IN')} km, ${c.fuel}, ${ownerLabel(c.owner)}, for ${lakh(c.price)} at Dharvika Motors, Indore. 212-point inspected, 7-day money-back.`;
+    const set = (sel, attr, v) => { const el = document.querySelector(sel); if (el) el.setAttribute(attr, v); };
+    set('link[rel=canonical]', 'href', url);
+    set('meta[name=description]', 'content', desc);
+    set('meta[property="og:url"]', 'content', url);
+    set('meta[property="og:title"]', 'content', document.title);
+    set('meta[property="og:description"]', 'content', desc);
+    set('meta[property="og:image"]', 'content', abs(img(c.id)));
+    set('meta[name="twitter:title"]', 'content', document.title);
+    set('meta[name="twitter:description"]', 'content', desc);
+    set('meta[name="twitter:image"]', 'content', abs(img(c.id)));
+    const fuelType = { Petrol: 'Petrol', Diesel: 'Diesel', CNG: 'CNG', Electric: 'Electric' }[c.fuel] || c.fuel;
+    const data = {
+      '@context': 'https://schema.org', '@type': ['Car', 'Product'],
+      name: `${title} ${c.variant}`, url, description: desc,
+      image: photos(c.id).map(abs), brand: { '@type': 'Brand', name: c.brand }, model: c.model,
+      vehicleModelDate: String(c.year), modelDate: String(c.year), bodyType: c.body, color: c.color || undefined,
+      fuelType, vehicleTransmission: c.gear, numberOfPreviousOwners: c.owner, seatingCapacity: c.seats || undefined,
+      mileageFromOdometer: { '@type': 'QuantitativeValue', value: c.km, unitCode: 'KMT' },
+      itemCondition: 'https://schema.org/UsedCondition',
+      offers: {
+        '@type': 'Offer', url, price: c.price, priceCurrency: 'INR',
+        availability: 'https://schema.org/InStock', itemCondition: 'https://schema.org/UsedCondition',
+        seller: { '@id': `${site}/#dealer` },
+      },
+    };
+    const tag = document.createElement('script');
+    tag.type = 'application/ld+json';
+    tag.textContent = JSON.stringify(data);
+    document.head.appendChild(tag);
+  })();
+
   /* ---------- Top ---------- */
-  $('#crumbs').insertAdjacentHTML('beforeend', `<span>/</span><a href="cars.html?brand=${encodeURIComponent(c.brand)}">${esc(c.brand)}</a><span>/</span><span aria-current="page">${esc(c.model)}</span>`);
-  const im = $('#galImg'); im.src = img(c.id); im.alt = `${title} ${c.variant}`;
-  $('#galTag').innerHTML = `<span>${check} 212-point checked</span>${c.tag ? `<span class="is-red mono">${c.tag}</span>` : ''}`;
+  $('#crumbs').insertAdjacentHTML('beforeend', `<span>›</span><a href="cars.html?brand=${encodeURIComponent(c.brand)}">Used ${esc(c.brand)}</a><span>›</span><span aria-current="page">${esc(`${c.year} ${c.model}`)}</span>`);
+  const im = $('#galImg'); im.alt = `${title} ${c.variant}`;
+  $('#galTag').innerHTML = `<span>${check} Dharvika Assured</span>${c.tag ? `<span class="is-red">${esc(c.tag)}</span>` : ''}`;
   const cr = CREDITS[c.id];
-  $('#galCredit').innerHTML = cr ? `Photo: <a href="${cr.u}" target="_blank" rel="noopener">${esc(cr.a)}</a>, ${esc(cr.l)} · Representative image of this model.` : '';
+
+  // Photo gallery: arrows, thumbnails, swipe, keyboard
+  const pics = photos(c.id);
+  let cur = 0;
+  const many = pics.length > 1;
+  ['#galPrev', '#galNext', '#galCount', '#galThumbs'].forEach(s => ($(s).hidden = !many));
+  $('#galThumbs').innerHTML = pics.map((p, i) => `<button type="button" data-i="${i}" aria-label="Photo ${i + 1} of ${pics.length}"><img src="${esc(p)}" alt="" loading="lazy" /></button>`).join('');
+  function show(i) {
+    cur = (i + pics.length) % pics.length;
+    im.src = pics[cur];
+    $('#galCount').textContent = `${cur + 1} / ${pics.length}`;
+    $$('#galThumbs button').forEach((b, k) => b.setAttribute('aria-current', String(k === cur)));
+    const stock = pics[cur].startsWith('assets/cars/');
+    $('#galCredit').innerHTML = cr && stock ? `Photo: <a href="${cr.u}" target="_blank" rel="noopener">${esc(cr.a)}</a>, ${esc(cr.l)} · Representative image of this model.` : '';
+    if (!lb.hidden) { $('#lbImg').src = pics[cur]; $('#lbCap').textContent = `${title} ${c.variant}${many ? ` · ${cur + 1} / ${pics.length}` : ''}`; }
+    const t = $(`#galThumbs [data-i="${cur}"]`); if (t && many) t.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }
+  $('#galThumbs').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) show(+b.dataset.i); });
+  $('#galPrev').addEventListener('click', () => show(cur - 1));
+  $('#galNext').addEventListener('click', () => show(cur + 1));
   const waMsg = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
   $('#galStrip').innerHTML = `
     <div><b>212 / 212</b>checks passed</div>
     <div><b>${c.km.toLocaleString('en-IN')} km</b>on the odometer</div>
     <div><b>${ownerLabel(c.owner)}</b>${c.reg} registration</div>
-    <a href="${waMsg(`Hi Dharvika Motors, can I get a video walkaround of the ${title} ${c.variant} (${short(c.price)})?`)}" target="_blank" rel="noopener"><b>Video tour</b>Ask on WhatsApp →</a>`;
+    <a href="${waMsg(`Hi Dharvika Motors, can I get a video walkaround of the ${title} ${c.variant} (${lakh(c.price)})?`)}" target="_blank" rel="noopener"><b>Video tour ▸</b>Ask on WhatsApp</a>`;
 
-  $('#bBrand').innerHTML = `${esc(c.brand)} <i></i> ${c.year} <i></i> ${esc(c.body)}`;
-  $('#bTitle').innerHTML = `${esc(c.model)}<span>${esc(c.variant)}</span>`;
+  $('#bBrand').innerHTML = `${esc(c.brand)} <i></i> ${esc(c.body)} <i></i> ${c.seats} seats`;
+  $('#bTitle').innerHTML = `${esc(carTitle(c))}<span>${esc(c.variant)}</span>`;
   $('#bSpecs').innerHTML = [`${c.km.toLocaleString('en-IN')} km`, c.fuel, c.gear, ownerLabel(c.owner), c.reg].map(s => `<li>${esc(s)}</li>`).join('');
-  $('#bPrice').textContent = short(c.price);
+  $('#bPrice').textContent = lakh(c.price);
+  if (c.was) {
+    $('#bWas').textContent = lakh(c.was); $('#bWas').hidden = false;
+    $('#bSave').textContent = `You save ${inr(c.was - c.price)}`; $('#bSave').hidden = false;
+  }
   $('#bEmi').textContent = inr(Math.round(emi(c.price) / 100) * 100);
-  $('#bWa').href = waMsg(`Hi Dharvika Motors, I'm interested in the ${title} ${c.variant} listed at ${short(c.price)}. Is it available?`);
-  $('#mPrice').textContent = short(c.price);
+  $('#bWa').href = waMsg(`Hi Dharvika Motors, I'm interested in the ${title} ${c.variant} listed at ${lakh(c.price)}. Is it available?`);
+  $('#mPrice').textContent = lakh(c.price);
   $('#mName').textContent = `${title}`;
 
   // wishlist + share
   const wishBtn = $('#wishBtn'); wishBtn.dataset.wish = c.id; wishBtn.setAttribute('aria-pressed', wish.has(c.id));
   $('#shareBtn').addEventListener('click', async () => {
-    const data = { title: `${title} — Dharvika Motors`, text: `${title} ${c.variant} for ${short(c.price)} at Dharvika Motors, Indore`, url: location.href };
+    const data = { title: `${title} — Dharvika Motors`, text: `${title} ${c.variant} for ${lakh(c.price)} at Dharvika Motors, Indore`, url: location.href };
     try {
       if (navigator.share) await navigator.share(data);
       else { await navigator.clipboard.writeText(location.href); toast('Link copied'); }
     } catch (e) { /* cancelled */ }
   });
-  function toast(t) {
-    const el = document.createElement('div'); el.className = 'toast'; el.textContent = t;
-    Object.assign(el.style, { position: 'fixed', left: '50%', bottom: '24px', transform: 'translateX(-50%)', zIndex: 200, padding: '10px 16px', borderRadius: '8px', background: 'var(--k-900)', color: 'var(--paper)', fontSize: '.86rem' });
-    document.body.append(el); setTimeout(() => el.remove(), 2200);
-  }
 
   // zoom + lightbox
-  const main = $('#galMain');
+  const main = $('#galMain'), lb = $('#lb');
   if (matchMedia('(hover: hover)').matches && !reduced) {
     main.addEventListener('mousemove', e => {
       const r = main.getBoundingClientRect();
@@ -63,13 +119,33 @@
     main.addEventListener('mouseenter', () => main.classList.add('is-zoom'));
     main.addEventListener('mouseleave', () => main.classList.remove('is-zoom'));
   }
-  const lb = $('#lb');
-  const openLb = () => { $('#lbImg').src = img(c.id); $('#lbImg').alt = im.alt; $('#lbCap').textContent = `${title} ${c.variant}`; lb.hidden = false; document.body.style.overflow = 'hidden'; $('#lbX').focus(); };
+  const openLb = () => { $('#lbImg').alt = im.alt; lb.hidden = false; ['#lbPrev', '#lbNext'].forEach(s => ($(s).hidden = !many)); show(cur); document.body.style.overflow = 'hidden'; $('#lbX').focus(); };
   const closeLb = () => { lb.hidden = true; document.body.style.overflow = ''; main.focus(); };
-  main.addEventListener('click', openLb);
+  let swiped = false;
+  main.addEventListener('click', () => { if (!swiped) openLb(); swiped = false; });
   main.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLb(); } });
-  lb.addEventListener('click', closeLb);
-  addEventListener('keydown', e => { if (e.key === 'Escape' && !lb.hidden) closeLb(); });
+  lb.addEventListener('click', e => { if (e.target.closest('.lb__nav')) return; closeLb(); });
+  $('#lbPrev').addEventListener('click', () => show(cur - 1));
+  $('#lbNext').addEventListener('click', () => show(cur + 1));
+  addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !lb.hidden) closeLb();
+    if (!many || /input|textarea|select/i.test((document.activeElement || {}).tagName || '')) return;
+    if (!lb.hidden || main.contains(document.activeElement) || document.activeElement === document.body) {
+      if (e.key === 'ArrowLeft') show(cur - 1);
+      if (e.key === 'ArrowRight') show(cur + 1);
+    }
+  });
+  // swipe between photos on touch screens
+  [main, lb].forEach(el => {
+    let x0 = null, y0 = 0;
+    el.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    el.addEventListener('touchend', e => {
+      if (x0 === null || !many) return;
+      const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) { swiped = true; show(cur + (dx < 0 ? 1 : -1)); setTimeout(() => (swiped = false), 400); }
+    }, { passive: true });
+  });
+  show(0);
 
   /* ---------- Sections ---------- */
   const ico = {
@@ -87,14 +163,14 @@
   const facts = [
     [ico.cal, 'Registration year', c.regYear], [ico.road, 'Kilometres', `${c.km.toLocaleString('en-IN')} km`], [ico.fuel, 'Fuel', c.fuel],
     [ico.gear, 'Transmission', c.gear], [ico.user, 'Ownership', ownerLabel(c.owner)], [ico.plate, 'Registration', c.reg],
-    [ico.shield, 'Insurance', `${c.insurance} · till ${c.insuranceTill}`], [ico.seat, 'Seats', c.seats], [ico.drop, 'Colour', c.color], [ico.pin, 'Location', 'Telephone Square, Indore'],
+    [ico.shield, 'Insurance', c.insurance ? `${c.insurance}${c.insuranceTill ? ` · till ${c.insuranceTill}` : ''}` : 'Ask us'], [ico.seat, 'Seats', c.seats], [ico.drop, 'Colour', c.color || '—'], [ico.pin, 'Location', 'Telephone Square, Indore'],
   ];
   $('#facts').innerHTML = facts.map(([i, k, v]) => `<div>${i}<span>${k}</span><b>${esc(v)}</b></div>`).join('');
 
   const spec = [
     ['Make', c.brand], ['Model', c.model], ['Variant', c.variant], ['Model year', c.year], ['Body type', c.body],
-    ['Engine', `${c.engine.toLocaleString('en-IN')} cc`], ['Max power', `${c.power} bhp`], ['Claimed mileage', `${c.mileage} km/l`],
-    ['Fuel', c.fuel], ['Transmission', c.gear], ['Seating', `${c.seats} seats`], ['Colour', c.color],
+    ['Engine', c.engine ? `${c.engine.toLocaleString('en-IN')} cc` : '—'], ['Max power', c.power ? `${c.power} bhp` : '—'], ['Claimed mileage', c.mileage ? `${c.mileage} ${mileageUnit(c)}` : '—'],
+    ['Fuel', c.fuel], ['Transmission', c.gear], ['Seating', `${c.seats} seats`], ['Colour', c.color || '—'],
   ];
   $('#specTable').innerHTML = `<tbody>${spec.map(([k, v]) => `<tr><th>${k}</th><td>${esc(v)}</td></tr>`).join('')}</tbody>`;
   $('#featCount').textContent = `(${c.features.length})`;
@@ -139,7 +215,7 @@
   const setTab = a => { tabs.forEach(t => t.classList.toggle('is-on', t === a)); bar.style.width = a.offsetWidth + 'px'; bar.style.transform = `translateX(${a.offsetLeft}px)`; const box = $('#tabs'); if (a.offsetLeft < box.scrollLeft || a.offsetLeft + a.offsetWidth > box.scrollLeft + box.clientWidth) box.scrollTo({ left: a.offsetLeft - 20, behavior: 'smooth' }); };
   const spy = () => {
     let cur = tabs[0];
-    tabs.forEach(a => { const s = $(a.getAttribute('href')); if (s && s.getBoundingClientRect().top < 180) cur = a; });
+    tabs.forEach(a => { const s = $(a.getAttribute('href')); if (s && s.getBoundingClientRect().top < 220) cur = a; });
     setTab(cur);
     // mobile buy bar once the main CTA scrolls away
     const cta = $('.buy__ctas').getBoundingClientRect();
@@ -149,13 +225,13 @@
 
   /* ---------- Test drive ---------- */
   const modal = $('#tdModal'), form = $('#tdm');
-  $('#tdmCar').innerHTML = `<img src="${img(c.id)}" alt="" /><div><b>${esc(title)}</b><span>${esc(c.variant)} · ${short(c.price)}</span></div>`;
+  $('#tdmCar').innerHTML = `<img src="${img(c.id)}" alt="" /><div><b>${esc(title)}</b><span>${esc(c.variant)} · ${lakh(c.price)}</span></div>`;
   const today = new Date(); const iso = d => new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
   $('#tdDate').min = iso(today); $('#tdDate').value = iso(new Date(today.getTime() + 864e5));
   $('#tdMobile').addEventListener('input', e => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 10); });
   $$('[data-td]').forEach(b => b.addEventListener('click', () => { form.hidden = false; $('#tdDone').hidden = true; openModal(modal); }));
   form.addEventListener('input', e => { const w = e.target.closest('.in'); if (w) w.classList.remove('is-invalid'); $('#tdErr').textContent = ''; });
-  form.addEventListener('submit', e => {
+  form.addEventListener('submit', async e => {
     e.preventDefault();
     const name = $('#tdName').value.trim(), mobile = $('#tdMobile').value, date = $('#tdDate').value;
     const bad = [[name.length < 2, '#tdName', 'Tell us your name.'], [!/^[6-9]\d{9}$/.test(mobile), '#tdMobile', 'Enter a valid 10-digit mobile number.'], [!date, '#tdDate', 'Pick a date.']].filter(b => b[0]);
@@ -163,10 +239,14 @@
     if (bad.length) { bad.forEach(b => $(b[1]).closest('.in').classList.add('is-invalid')); $('#tdErr').textContent = bad[0][2]; $(bad[0][1]).focus(); return; }
     const where = $('input[name="where"]:checked', form).value, slot = $('#tdSlot').value;
     const nice = new Date(date + 'T00:00').toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' });
-    // TODO: post to the booking backend once it exists; WhatsApp confirms for now.
-    console.info('Test drive', { car: c.id, name, mobile, date, slot, where });
-    $('#tdDoneMsg').textContent = `${name.split(' ')[0]}, we'll have the ${c.model} ready on ${nice}, ${slot.toLowerCase()} — ${where.startsWith('Showroom') ? 'at our Telephone Square showroom' : 'at your place'}. We'll confirm on +91 ${mobile}.`;
-    $('#tdDoneWa').href = waMsg(`Hi Dharvika Motors, I'd like to test drive the ${title} ${c.variant} (${short(c.price)}).\nDate: ${nice}, ${slot}\nWhere: ${where}\nName: ${name}\nMobile: +91 ${mobile}`);
+    const btn = $('button[type="submit"]', form);
+    SHOP.busy(btn, true);
+    let ref;
+    try { ({ ref } = await SHOP.sendLead('test-drive', { car: `${title} ${c.variant} (${lakh(c.price)}) · id ${c.id}`, name, mobile, date, slot, where }, form)); }
+    catch (err) { SHOP.busy(btn, false); $('#tdErr').textContent = SHOP.leadFail; return; }
+    SHOP.busy(btn, false);
+    $('#tdDoneMsg').textContent = `${name.split(' ')[0]}, we'll have the ${c.model} ready on ${nice}, ${slot.toLowerCase()} — ${where.startsWith('Showroom') ? 'at our Telephone Square showroom' : 'at your place'}. We'll call you on +91 ${mobile} to confirm. Ref ${ref}.`;
+    $('#tdDoneWa').href = waMsg(`Hi Dharvika Motors, I'd like to test drive the ${title} ${c.variant} (${lakh(c.price)}).\nDate: ${nice}, ${slot}\nWhere: ${where}\nName: ${name}\nMobile: +91 ${mobile}`);
     form.hidden = true; $('#tdDone').hidden = false;
   });
 })();

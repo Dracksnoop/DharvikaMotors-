@@ -44,52 +44,28 @@
   const val = name => { const el = form.elements[name]; if (!el) return ''; if (el instanceof RadioNodeList) return el.value; return el.value.trim(); };
   const checkedList = name => $$(`input[name="${name}"]:checked`, form).map(i => i.value);
 
-  /* ---------- Nav + menu ---------- */
-  const nav = $('#nav'), intro = $('#intro'), burger = $('#burger');
-  burger.addEventListener('click', () => {
-    const open = document.body.classList.toggle('menu-open');
-    burger.setAttribute('aria-expanded', open);
-  });
-  $$('#menu a').forEach(a => a.addEventListener('click', () => { document.body.classList.remove('menu-open'); burger.setAttribute('aria-expanded', false); }));
-  let lastY = 0;
+  /* ---------- Hide the WhatsApp bubble while the form is on screen ---------- */
   const onScroll = () => {
-    const y = scrollY;
-    nav.classList.toggle('is-scrolled', y > intro.offsetHeight - 90);
-    if (!document.body.classList.contains('menu-open')) nav.classList.toggle('is-hidden', y > lastY && y > 700);
-    lastY = y;
     const r = $('#form').getBoundingClientRect();
     document.body.classList.toggle('in-form', r.top < innerHeight * .5 && r.bottom > innerHeight * .5);
   };
   addEventListener('scroll', onScroll, { passive: true });
 
-  /* ---------- Reveal + split headings ---------- */
-  $$('[data-split]').forEach(el => {
-    let i = 0;
-    const walk = node => [...node.childNodes].forEach(n => {
-      if (n.nodeType === 3) {
-        const frag = document.createDocumentFragment();
-        n.textContent.split(/(\s+)/).forEach(t => {
-          if (!t) return;
-          if (/^\s+$/.test(t)) { frag.append(t); return; }
-          const w = document.createElement('span'); w.className = 'w';
-          const wi = document.createElement('span'); wi.className = 'wi'; wi.style.setProperty('--i', i++); wi.textContent = t;
-          w.append(wi); frag.append(w);
-        });
-        n.replaceWith(frag);
-      } else if (n.nodeType === 1) walk(n);
-    });
-    walk(el);
-  });
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { threshold: .15, rootMargin: '0px 0px -40px 0px' });
-  $$('[data-reveal], [data-split], .journey').forEach(el => io.observe(el));
-
   /* ---------- Build options ---------- */
-  const thisYear = 2026;
+  const thisYear = new Date().getFullYear();
   ['#fMfg', '#fRegYear'].forEach(s => {
     const sel = $(s);
     for (let y = thisYear; y >= 2008; y--) sel.add(new Option(y, y));
     sel.add(new Option('Older than 2008', 'Older'));
   });
+  // A car can't be registered before it was made: grey out the impossible years.
+  const yearNum = v => (v === 'Older' ? 2007 : +v || 0);
+  function syncRegYears() {
+    const mfg = yearNum($('#fMfg').value), reg = $('#fRegYear');
+    [...reg.options].forEach(o => { if (o.value) o.disabled = !!mfg && yearNum(o.value) < mfg && o.value !== 'Older'; });
+    if (mfg && reg.value && yearNum(reg.value) < mfg) reg.value = '';
+  }
+  $('#fMfg').addEventListener('change', syncRegYears);
   $('#brandGrid').innerHTML = BRANDS.map(([b, m]) =>
     `<label class="brand-tile"><input type="radio" name="brand" value="${b}" /><span><b>${m}</b>${b}</span></label>`).join('');
   MORE_BRANDS.forEach(([b]) => $('#moreBrands').add(new Option(b, b)));
@@ -223,6 +199,7 @@
   function clearInvalid(el) { const w = el.closest('.in, .consent'); if (w) w.classList.remove('is-invalid'); err.textContent = ''; }
   const RULES = {
     reg: v => /^[A-Z]{2} ?\d{1,2} ?[A-Z]{0,3} ?\d{1,4}$/.test(v) || 'Enter a valid registration number, like MP 09 AB 1234.',
+    regYear: v => !$('#fMfg').value || yearNum(v) >= yearNum($('#fMfg').value) || 'The registration year can’t be earlier than the manufacturing year.',
     mobile: v => /^[6-9]\d{9}$/.test(v) || 'Enter a valid 10-digit mobile number.',
     whatsapp: v => /^[6-9]\d{9}$/.test(v) || 'Enter a valid 10-digit WhatsApp number.',
     price: () => priceNum() >= 50000 || 'Enter your expected price (at least ₹50,000).',
@@ -273,6 +250,17 @@
     $('#wzNextLbl').textContent = last ? 'Get my offer' : 'Continue';
     $('#wzNext').classList.toggle('btn--submit', last);
   }
+  // Scroll so `el` sits just under whatever is stuck to the top of the screen (the header).
+  function stickyOffset() {
+    let h = 0;
+    $$('.hdr').forEach(el => { const cs = getComputedStyle(el); if (cs.position === 'sticky' || cs.position === 'fixed') h = Math.max(h, (parseFloat(cs.top) || 0) + el.offsetHeight); });
+    return h + 16;
+  }
+  function scrollToForm(el = $('#form')) {
+    if (!el || el.hidden) el = $('#form');
+    const top = el.getBoundingClientRect().top + scrollY - stickyOffset();
+    if (Math.abs(scrollY - top) > 8) scrollTo({ top, behavior: reduced ? 'auto' : 'smooth' });
+  }
   function goStep(n, { scroll = true } = {}) {
     if (n === step || n < 1 || n > STEPS) return;
     const dir = n > step ? 1 : -1;
@@ -284,10 +272,7 @@
     step = n;
     if (step === STEPS) renderReview();
     paintRoad(); err.textContent = ''; saveDraft();
-    if (scroll) {
-      const top = $('#road').getBoundingClientRect().top + scrollY - 90;
-      if (Math.abs(scrollY - top) > 120) scrollTo({ top, behavior: reduced ? 'auto' : 'smooth' });
-    }
+    if (scroll) scrollToForm($('#road'));
   }
   $('#wzBack').addEventListener('click', () => goStep(step - 1));
   stops.forEach((li, i) => li.addEventListener('click', () => { if (i + 1 < step) goStep(i + 1); }));
@@ -300,7 +285,7 @@
   /* ---------- Review ---------- */
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   function renderReview() {
-    const card = (title, go, rows) => `<div class="rv"><div class="rv__h"><span class="mono">${title}</span><button type="button" data-edit="${go}">Edit</button></div><dl>${rows.filter(r => r[1]).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div>`;
+    const card = (title, go, rows) => `<div class="rvw"><div class="rvw__h"><span>${title}</span><button type="button" data-edit="${go}">Edit</button></div><dl>${rows.filter(r => r[1]).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div>`;
     $('#review').innerHTML = [
       card('Registration', 1, [['Number', val('reg')], ['State', val('state')], ['Manufactured', val('mfgYear')], ['Registered', val('regYear')]]),
       card('Your car', 2, [['Brand', brandValue()], ['Model', val('model')], ['Variant', val('variant')], ['Fuel', val('fuel')], ['Transmission', val('gear')]]),
@@ -320,15 +305,19 @@
       city: val('city'), inspection: val('where'), callTime: val('slot'),
     };
   }
-  function submit() {
+  async function submit() {
     const btn = $('#wzNext');
-    btn.classList.add('is-loading'); btn.disabled = true;
+    SHOP.busy(btn, true);
     const data = collect();
-    const ref = 'DM-' + Date.now().toString(36).slice(-5).toUpperCase();
-    // TODO: send `data` to the CRM / email endpoint once one exists. For now the lead goes out via WhatsApp below.
-    console.info('Sell request', ref, data);
-    setTimeout(() => {
-      btn.classList.remove('is-loading'); btn.disabled = false;
+    let ref;
+    try { ({ ref } = await SHOP.sendLead('sell', data, form)); }
+    catch (e) {
+      SHOP.busy(btn, false);
+      err.textContent = SHOP.leadFail;
+      return;
+    }
+    {
+      SHOP.busy(btn, false);
       const msg = [
         `Hi Dharvika Motors, I'd like to sell my car. (Ref ${ref})`,
         `${data.mfgYear} ${data.brand} ${data.model} ${data.variant}`,
@@ -352,9 +341,8 @@
       $('#done').hidden = false;
       $('#ticket').classList.add('is-done');
       store.clear();
-      const top = $('#form').getBoundingClientRect().top + scrollY - 40;
-      scrollTo({ top, behavior: reduced ? 'auto' : 'smooth' });
-    }, reduced ? 0 : 900);
+      scrollToForm();
+    }
   }
   $('#donePhotos').addEventListener('click', async () => {
     try { await navigator.share({ files: photos.map(p => p.file), title: 'My car photos', text: `Photos for request ${$('#doneRef').textContent}` }); } catch (e) { /* user cancelled */ }
@@ -403,7 +391,21 @@
     setTimeout(() => { t.classList.remove('is-on'); setTimeout(() => t.remove(), 700); }, 6000);
   }
 
+  function prefill() {
+    const p = new URLSearchParams(location.search);
+    const reg = p.get('reg'), brand = p.get('brand');
+    if (reg) { fReg.value = fmtPlate(reg); fReg.dispatchEvent(new Event('input', { bubbles: true })); }
+    if (brand) {
+      const r = $(`input[name="brand"][value="${CSS.escape(brand)}"]`, form);
+      if (r) r.checked = true; else if ([...moreBrands.options].some(o => o.value === brand)) { moreBrands.value = brand; moreBrands.classList.add('is-set'); }
+      updateModels();
+    }
+    return !!(reg || brand);
+  }
+
   paintRoad();
-  if (restore()) toast('We kept the details you entered last time.', 'Start over', () => { store.clear(); location.reload(); });
+  if (prefill()) { /* fresh start from the homepage finder */ }
+  else if (restore()) toast('We kept the details you entered last time.', 'Start over', () => { store.clear(); location.reload(); });
+  syncRegYears();
   refresh(); onScroll();
 })();
