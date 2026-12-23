@@ -5,6 +5,10 @@
  * Never cached, so a change saved in the admin panel shows on the next page load.
  */
 require __DIR__ . '/_inc/store.php';
+require_once __DIR__ . '/_inc/seo.php';
+
+// keep sitemap.xml and llms.txt in step with the listings (a quick date check; rebuilds only after a change)
+dm_discovery_refresh();
 
 header('Content-Type: application/javascript; charset=utf-8');
 header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');

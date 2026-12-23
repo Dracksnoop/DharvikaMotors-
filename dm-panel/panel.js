@@ -91,7 +91,7 @@
         <button type="button" class="b b--sm" data-act="edit">Edit</button>
         ${live ? '<button type="button" class="b b--ghost b--sm" data-act="hidden">Hide</button><button type="button" class="b b--ghost b--sm" data-act="sold">Mark sold</button>'
                : '<button type="button" class="b b--red b--sm" data-act="live">Show on website</button>'}
-        ${live ? `<a class="b b--ghost b--sm" href="../car.html?id=${encodeURIComponent(c.id)}" target="_blank" rel="noopener">View ↗</a>` : ''}
+        ${live ? `<a class="b b--ghost b--sm" href="../car.php?id=${encodeURIComponent(c.id)}" target="_blank" rel="noopener">View ↗</a>` : ''}
         <button type="button" class="b b--ghost b--sm b--danger" data-act="delete">Delete</button>
       </div>
     </article>`;

@@ -64,6 +64,7 @@ function dm_inventory_save(array $cars): bool {
     $ok = file_put_contents($tmp, json_encode(array_values($cars), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT)) !== false && rename($tmp, $f);
     if (!$ok) @unlink($tmp);
     flock($lock, LOCK_UN); fclose($lock);
+    if ($ok) { require_once __DIR__ . '/seo.php'; dm_discovery_refresh(true); } // sitemap.xml + llms.txt follow the listings
     return $ok;
 }
 

@@ -136,7 +136,7 @@ window.SHOP = (() => {
   const kmShort = km => km < 1000 ? `${km} km` : `${(km / 1000).toFixed(1).replace(/\.0$/, '')}k km`;
   const card = (c, i = 0, opts = {}) => `
     <article class="pc" data-id="${c.id}">
-      <a class="pc__link" href="car.html?id=${c.id}" aria-label="${esc(`${c.year} ${c.name} ${c.variant}, ${lakh(c.price)}`)}"></a>
+      <a class="pc__link" href="car.php?id=${encodeURIComponent(c.id)}" aria-label="${esc(`${c.year} ${c.name} ${c.variant}, ${lakh(c.price)}`)}"></a>
       <div class="pc__media">
         <img src="${img(c.id)}" alt="${esc(`${c.year} ${c.name} ${c.variant}`)}" width="960" height="600" loading="${i < 4 ? 'eager' : 'lazy'}" />
         ${c.tag ? `<span class="pc__tag" data-t="${esc(c.tag)}">${esc(c.tag)}</span>` : ''}

@@ -1,0 +1,7 @@
+# Written by the live site itself (rebuilt from the listings) — never commit these
+/sitemap.xml
+/llms.txt
+# Local test data and panel uploads
+/_data/
+/uploads/cars/
+.DS_Store

@@ -232,7 +232,7 @@
       ['Engine', c => c.engine + ' cc'], ['Power', c => c.power + ' bhp', best('power', 1)], ['Mileage', c => `${c.mileage} ${mileageUnit(c)}`, best('mileage', 1)], ['Insurance', c => c.insurance],
       ['Top features', c => c.features.slice(-3).join(', ')],
     ];
-    $('#cmpBody').innerHTML = `<table><thead><tr><th></th>${cars.map(c => `<td><img src="${img(c.id)}" alt="" /><b>${esc(c.name)}</b><span>${esc(c.variant)} · ${c.year}</span><a class="btn btn--dark btn--sm" href="car.html?id=${c.id}"><span>View car</span></a></td>`).join('')}</tr></thead><tbody>${rows.map(([k, f, hl]) => `<tr><th>${k}</th>${cars.map(c => `<td${hl ? hl(c) : ''}>${esc(f(c))}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+    $('#cmpBody').innerHTML = `<table><thead><tr><th></th>${cars.map(c => `<td><img src="${img(c.id)}" alt="" /><b>${esc(c.name)}</b><span>${esc(c.variant)} · ${c.year}</span><a class="btn btn--dark btn--sm" href="car.php?id=${encodeURIComponent(c.id)}"><span>View car</span></a></td>`).join('')}</tr></thead><tbody>${rows.map(([k, f, hl]) => `<tr><th>${k}</th>${cars.map(c => `<td${hl ? hl(c) : ''}>${esc(f(c))}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
     openModal($('#cmp'));
   });
 

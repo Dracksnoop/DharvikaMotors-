@@ -1,0 +1,32 @@
+# Dharvika Motors, Indore: search engines and AI assistants are welcome.
+# The admin panel and private folders are off limits.
+
+User-agent: *
+Allow: /
+Disallow: /dm-panel/
+Disallow: /_inc/
+Disallow: /_data/
+Disallow: /lead.php
+
+# AI search and assistant crawlers (named so the welcome is explicit)
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot
+User-agent: Applebot-Extended
+User-agent: Bingbot
+User-agent: DuckAssistBot
+User-agent: meta-externalagent
+Allow: /
+Disallow: /dm-panel/
+Disallow: /_inc/
+Disallow: /_data/
+Disallow: /lead.php
+
+Sitemap: https://dharvikamotors.in/sitemap.xml

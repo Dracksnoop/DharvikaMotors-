@@ -1,4 +1,4 @@
-/* Dharvika Motors — single car page (car.html?id=…) */
+/* Dharvika Motors — single car page (car.php?id=…, also car.html?id=…) */
 (() => {
   const { $, $$, esc, card, carTitle, reduced, openModal, toast } = window.SHOP;
   const { CARS, inr, short, lakh, emi, mileageUnit, ownerLabel, img, photos, wish, WA } = window.DM;
@@ -19,7 +19,7 @@
   (() => {
     const canon = document.querySelector('link[rel=canonical]');
     const site = canon ? new URL(canon.href).origin : location.origin;
-    const url = `${site}/car.html?id=${encodeURIComponent(c.id)}`;
+    const url = `${site}/car.php?id=${encodeURIComponent(c.id)}`;
     const abs = p => new URL(p, site + '/').href;
     const desc = `Certified used ${title} ${c.variant}, ${c.km.toLocaleString('en-IN')} km, ${c.fuel}, ${ownerLabel(c.owner)}, for ${lakh(c.price)} at Dharvika Motors, Indore. 212-point inspected, 7-day money-back.`;
     const set = (sel, attr, v) => { const el = document.querySelector(sel); if (el) el.setAttribute(attr, v); };
@@ -47,6 +47,7 @@
         seller: { '@id': `${site}/#dealer` },
       },
     };
+    if (document.querySelector('script[data-car]')) return; // car.php already put this in the HTML
     const tag = document.createElement('script');
     tag.type = 'application/ld+json';
     tag.textContent = JSON.stringify(data);
