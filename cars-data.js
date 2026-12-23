@@ -27,9 +27,6 @@ window.DM = (() => {
   });
   const byId = new Map(CARS.map(c => [c.id, c]));
 
-  // Credits for library photos still in use (the dealer's own uploads need none)
-  const CREDITS = {};
-  CARS.forEach(c => { if (c.credit && c.photos.some(p => p.startsWith('assets/cars/'))) CREDITS[c.id] = c.credit; });
 
   const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');
   const short = p => p >= 1e7 ? `₹${+(p / 1e7).toFixed(2)} Cr` : `₹${+(p / 1e5).toFixed(2)} L`;
@@ -80,5 +77,5 @@ window.DM = (() => {
     },
   };
 
-  return { CARS, CREDITS, inr, short, lakh, emi, mileageUnit, parseQuery, ownerLabel, img, photos, wish, WA: '918821843333', PHONE: '+91 88218 43333' };
+  return { CARS, inr, short, lakh, emi, mileageUnit, parseQuery, ownerLabel, img, photos, wish, WA: '918821843333', PHONE: '+91 88218 43333' };
 })();

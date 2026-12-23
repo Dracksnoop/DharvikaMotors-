@@ -188,8 +188,6 @@
 .gal__thumbs button[aria-current="true"] { opacity: 1; box-shadow: 0 0 0 2px var(--red); }
 .gal__thumbs button:hover { opacity: 1; }
 .gal__thumbs img { width: 100%; height: 100%; object-fit: cover; }
-.gal__credit { margin-top: 10px; color: var(--mute-2); font-size: .74rem; }
-.gal__credit a { text-decoration: underline; }
 
 .buy { position: sticky; top: calc(var(--hdr-h) + 16px); display: grid; gap: 12px; }
 .buy__card { padding: 22px; border-radius: var(--r-lg); background: var(--white); box-shadow: 0 0 0 1px var(--line), var(--sh-2); }

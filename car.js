@@ -1,7 +1,7 @@
 /* Dharvika Motors — single car page (car.html?id=…) */
 (() => {
   const { $, $$, esc, card, carTitle, reduced, openModal, toast } = window.SHOP;
-  const { CARS, CREDITS, inr, short, lakh, emi, mileageUnit, ownerLabel, img, photos, wish, WA } = window.DM;
+  const { CARS, inr, short, lakh, emi, mileageUnit, ownerLabel, img, photos, wish, WA } = window.DM;
   const id = new URLSearchParams(location.search).get('id');
   const c = CARS.find(x => x.id === id);
 
@@ -57,7 +57,6 @@
   $('#crumbs').insertAdjacentHTML('beforeend', `<span>›</span><a href="cars.html?brand=${encodeURIComponent(c.brand)}">Used ${esc(c.brand)}</a><span>›</span><span aria-current="page">${esc(`${c.year} ${c.model}`)}</span>`);
   const im = $('#galImg'); im.alt = `${title} ${c.variant}`;
   $('#galTag').innerHTML = `<span>${check} Dharvika Assured</span>${c.tag ? `<span class="is-red">${esc(c.tag)}</span>` : ''}`;
-  const cr = CREDITS[c.id];
 
   // Photo gallery: arrows, thumbnails, swipe, keyboard
   const pics = photos(c.id);
@@ -70,8 +69,6 @@
     im.src = pics[cur];
     $('#galCount').textContent = `${cur + 1} / ${pics.length}`;
     $$('#galThumbs button').forEach((b, k) => b.setAttribute('aria-current', String(k === cur)));
-    const stock = pics[cur].startsWith('assets/cars/');
-    $('#galCredit').innerHTML = cr && stock ? `Photo: <a href="${cr.u}" target="_blank" rel="noopener">${esc(cr.a)}</a>, ${esc(cr.l)} · Representative image of this model.` : '';
     if (!lb.hidden) { $('#lbImg').src = pics[cur]; $('#lbCap').textContent = `${title} ${c.variant}${many ? ` · ${cur + 1} / ${pics.length}` : ''}`; }
     const t = $(`#galThumbs [data-i="${cur}"]`); if (t && many) t.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   }

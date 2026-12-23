@@ -1,9 +1,9 @@
 /* Dharvika Motors — shared on every page: header (search, shortlist, menu),
-   product card template, modals, accordion, newsletter, photo credits. */
+   product card template, modals, accordion, newsletter. */
 window.SHOP = (() => {
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-  const { CARS, CREDITS, inr, lakh, emi, ownerLabel, img, wish, parseQuery } = window.DM;
+  const { CARS, inr, lakh, emi, ownerLabel, img, wish, parseQuery } = window.DM;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const shortBrand = b => (b === 'Maruti Suzuki' ? 'Maruti' : b);
@@ -126,20 +126,6 @@ window.SHOP = (() => {
     form.addEventListener('submit', e => { if (!input.value.trim() && !form.dataset.live) { e.preventDefault(); location.href = 'cars.html'; } });
     // "/" focuses search from anywhere
     addEventListener('keydown', e => { if (e.key === '/' && !/input|textarea|select/i.test(document.activeElement.tagName)) { e.preventDefault(); input.focus(); } });
-  }
-
-  /* ---------- Photo credits (CC licences need attribution) ---------- */
-  const creditList = $('#creditList');
-  if (creditList) {
-    creditList.innerHTML = CARS.map(c => {
-      const k = CREDITS[c.id]; if (!k) return '';
-      return `<li><a href="${k.u}" target="_blank" rel="noopener">${esc(c.year + ' ' + c.name)} photo</a> — ${esc(k.a)}, ${esc(k.l)}</li>`;
-    }).join('') + [
-      ['Sell page studio image (Tata Nexon)', 'Keithkberger', 'public domain, edited', 'https://commons.wikimedia.org/wiki/File:Tata_Nexon_Blue_Dual_Tone.jpg'],
-      ['Offer banner (Hyundai Creta)', 'RL GNZLZ', 'CC BY-SA 2.0, edited', 'https://commons.wikimedia.org/wiki/File:Hyundai_Creta_1.6_GLS_2016.jpg'],
-      ['Offer banner (Maruti Suzuki Swift)', 'Ethan Llamas', 'CC BY-SA 4.0, edited', 'https://commons.wikimedia.org/wiki/File:2019_Suzuki_Swift_1.2_GL_in_Metallic_Speedy_Blue,_front_left.jpg'],
-      ['Offer banner (Maruti Suzuki Ertiga)', 'Andra Febrian', 'CC BY-SA 4.0, edited', 'https://commons.wikimedia.org/wiki/File:2019_Suzuki_Ertiga_GX_(Indonesia)_front_view.jpg'],
-    ].map(([t, a, l, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${t}</a> — ${a}, ${l}</li>`).join('');
   }
 
   /* ---------- Product card ---------- */
